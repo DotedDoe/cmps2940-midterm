@@ -10,6 +10,216 @@ if (in_array(PHP_SAPI, ['cli', 'phpdbg', 'embed'], true)) {
 }
 
 require dirname(__DIR__, 3).''.\DIRECTORY_SEPARATOR.'vendor/autoload.php';
+<<<<<<< HEAD
+(require __DIR__.'/App_KernelDevDebugContainer.php')->set(\ContainerO9u2Xlx\App_KernelDevDebugContainer::class, null);
+require __DIR__.'/ContainerO9u2Xlx/getWebProfiler_Controller_RouterService.php';
+require __DIR__.'/ContainerO9u2Xlx/getWebProfiler_Controller_ProfilerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getWebProfiler_Controller_ExceptionPanelService.php';
+require __DIR__.'/ContainerO9u2Xlx/getValidator_WhenService.php';
+require __DIR__.'/ContainerO9u2Xlx/getValidator_NotCompromisedPasswordService.php';
+require __DIR__.'/ContainerO9u2Xlx/getValidator_NoSuspiciousCharactersService.php';
+require __DIR__.'/ContainerO9u2Xlx/getValidator_ExpressionLanguageService.php';
+require __DIR__.'/ContainerO9u2Xlx/getValidator_ExpressionService.php';
+require __DIR__.'/ContainerO9u2Xlx/getValidator_EmailService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTwig_ValidatorService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTwig_Runtime_SerializerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTwig_Runtime_SecurityCsrfService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTwig_Runtime_ImportmapService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTwig_Runtime_HttpkernelService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTwig_Mailer_MessageListenerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTwig_Form_RendererService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTwig_Form_EngineService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTwig_ErrorRenderer_HtmlService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTurbo_Twig_RuntimeService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTurbo_FrameService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTurbo_Doctrine_EventListenerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTranslation_Loader_YmlService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTranslation_Loader_XliffService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTranslation_Loader_ResService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTranslation_Loader_QtService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTranslation_Loader_PoService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTranslation_Loader_PhpService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTranslation_Loader_MoService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTranslation_Loader_JsonService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTranslation_Loader_IniService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTranslation_Loader_DatService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTranslation_Loader_CsvService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTexter_TransportsService.php';
+require __DIR__.'/ContainerO9u2Xlx/getStimulus_AssetMapper_LoaderJavascriptCompilerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSession_Handler_NativeService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSession_FactoryService.php';
+require __DIR__.'/ContainerO9u2Xlx/getServicesResetterService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_Validator_UserPasswordService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_UserPasswordHasherService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_UserCheckerLocatorService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_User_Provider_Concrete_AppUserProviderService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_RouteLoader_LogoutService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_PasswordHasherFactoryService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_Logout_Listener_Default_MainService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_Logout_Listener_CsrfTokenClearingService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_Listener_UserProviderService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_Listener_UserChecker_MainService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_Listener_Session_MainService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_Listener_PasswordMigratingService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_Listener_Main_UserProviderService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_Listener_CsrfProtectionService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_Listener_CheckAuthenticatorCredentialsService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_HttpUtilsService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_HelperService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_Firewall_Map_Context_MainService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_Firewall_Map_Context_DevService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_Firewall_Map_Config_MainService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_Firewall_Map_Config_DevService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_Firewall_EventDispatcherLocatorService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_ChannelListenerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_Authenticator_ManagersLocatorService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_Authenticator_Manager_MainService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_Authenticator_FormLogin_MainService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_AuthenticationUtilsService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_AccessMapService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurity_AccessListenerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecrets_VaultService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecrets_EnvVarLoaderService.php';
+require __DIR__.'/ContainerO9u2Xlx/getRouting_LoaderService.php';
+require __DIR__.'/ContainerO9u2Xlx/getPropertyInfo_SerializerExtractorService.php';
+require __DIR__.'/ContainerO9u2Xlx/getPropertyInfo_ConstructorExtractorService.php';
+require __DIR__.'/ContainerO9u2Xlx/getNotifier_TransportFactory_NullService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMonolog_Logger_MessengerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMonolog_Logger_MailerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMonolog_Logger_DeprecationService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMonolog_Logger_AssetMapperService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMonolog_LoggerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMonolog_HandlerLifecycleManagerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMessenger_TransportFactoryService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMessenger_Transport_Sync_FactoryService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMessenger_Transport_InMemory_FactoryService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMessenger_Transport_FailedService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMessenger_Transport_Doctrine_FactoryService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMessenger_Transport_AsyncService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMessenger_RoutableMessageBusService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMessenger_Retry_SendFailedMessageForRetryListenerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMessenger_Retry_MultiplierRetryStrategy_FailedService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMessenger_Retry_MultiplierRetryStrategy_AsyncService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMessenger_Listener_StopWorkerOnRestartSignalListenerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMessenger_Failure_SendFailedMessageToFailureTransportListenerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMessenger_Bus_Default_Middleware_TraceableService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMessenger_Bus_Default_Middleware_SendMessageService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMessenger_Bus_Default_Middleware_HandleMessageService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMailer_TransportsService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMailer_TransportFactory_SmtpService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMailer_TransportFactory_SendmailService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMailer_TransportFactory_NullService.php';
+require __DIR__.'/ContainerO9u2Xlx/getMailer_TransportFactory_NativeService.php';
+require __DIR__.'/ContainerO9u2Xlx/getHttpClient_UriTemplateService.php';
+require __DIR__.'/ContainerO9u2Xlx/getFragment_Renderer_InlineService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_TypeGuesser_ValidatorService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_TypeGuesser_DoctrineService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_TypeExtension_Upload_ValidatorService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_TypeExtension_Password_PasswordHasherService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_TypeExtension_Form_ValidatorService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_TypeExtension_Form_TransformationFailureHandlingService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_TypeExtension_Form_PasswordHasherService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_TypeExtension_Form_HttpFoundationService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_TypeExtension_Form_Flow_SessionDataStorageService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_TypeExtension_Form_DataCollectorService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_TypeExtension_CsrfService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_Type_FormService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_Type_FileService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_Type_EntityService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_Type_ColorService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_Type_ChoiceService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_ServerParamsService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_RegistryService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_Listener_PasswordHasherService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_FactoryService.php';
+require __DIR__.'/ContainerO9u2Xlx/getForm_ChoiceListFactory_CachedService.php';
+require __DIR__.'/ContainerO9u2Xlx/getErrorHandler_ErrorRenderer_HtmlService.php';
+require __DIR__.'/ContainerO9u2Xlx/getErrorHandler_ErrorRenderer_DefaultService.php';
+require __DIR__.'/ContainerO9u2Xlx/getErrorControllerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getDoctrine_UuidGeneratorService.php';
+require __DIR__.'/ContainerO9u2Xlx/getDoctrine_UlidGeneratorService.php';
+require __DIR__.'/ContainerO9u2Xlx/getDoctrine_ProfilerControllerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getDoctrine_Orm_Validator_UniqueService.php';
+require __DIR__.'/ContainerO9u2Xlx/getDoctrine_Orm_Messenger_EventSubscriber_DoctrineClearEntityManagerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getDoctrine_Orm_Messenger_DoctrineSchemaListenerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getDoctrine_Orm_Listeners_PdoSessionHandlerSchemaListenerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getDoctrine_Orm_Listeners_LockStoreSchemaListenerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getDoctrine_Orm_Listeners_DoctrineTokenProviderSchemaListenerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getDoctrine_Orm_Listeners_DoctrineDbalCacheAdapterSchemaListenerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getDoctrine_Orm_DefaultListeners_AttachEntityListenersService.php';
+require __DIR__.'/ContainerO9u2Xlx/getDoctrine_Orm_DefaultEntityManager_PropertyInfoExtractorService.php';
+require __DIR__.'/ContainerO9u2Xlx/getDebug_Security_Voter_VoteListenerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getDebug_Security_Firewall_Authenticator_MainService.php';
+require __DIR__.'/ContainerO9u2Xlx/getDebug_Security_Authenticator_FormLogin_MainService.php';
+require __DIR__.'/ContainerO9u2Xlx/getDebug_FileLinkFormatter_UrlFormatService.php';
+require __DIR__.'/ContainerO9u2Xlx/getDebug_ErrorHandlerConfiguratorService.php';
+require __DIR__.'/ContainerO9u2Xlx/getDataCollector_Request_SessionCollectorService.php';
+require __DIR__.'/ContainerO9u2Xlx/getController_TemplateAttributeListenerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getContainer_GetenvService.php';
+require __DIR__.'/ContainerO9u2Xlx/getContainer_GetRoutingConditionServiceService.php';
+require __DIR__.'/ContainerO9u2Xlx/getContainer_EnvVarProcessorsLocatorService.php';
+require __DIR__.'/ContainerO9u2Xlx/getContainer_EnvVarProcessorService.php';
+require __DIR__.'/ContainerO9u2Xlx/getCache_SystemClearerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getCache_GlobalClearerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getCache_AppClearerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getAssetMapper_Importmap_GeneratorService.php';
+require __DIR__.'/ContainerO9u2Xlx/getAssetMapper_Importmap_ConfigReaderService.php';
+require __DIR__.'/ContainerO9u2Xlx/getAssetMapper_Compiler_JavascriptImportPathCompilerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getAssetMapper_Compiler_CssAssetUrlCompilerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getTemplateControllerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getRedirectControllerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getUserRepositoryService.php';
+require __DIR__.'/ContainerO9u2Xlx/getProductRepositoryService.php';
+require __DIR__.'/ContainerO9u2Xlx/getRegistrationFormTypeService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurityControllerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getRegistrationControllerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getHomeControllerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getHealthControllerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getEmployeeControllerService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Signing_Messenger_DefaultSerializerService.php';
+require __DIR__.'/ContainerO9u2Xlx/getEmployeeControllerdashboardService.php';
+require __DIR__.'/ContainerO9u2Xlx/getHealthControllerhealthService.php';
+require __DIR__.'/ContainerO9u2Xlx/getEmployeeControlleradvanceService.php';
+require __DIR__.'/ContainerO9u2Xlx/getHomeControllerinventoryService.php';
+require __DIR__.'/ContainerO9u2Xlx/getRegistrationControllerregisterService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_ServiceLocator_TJNRSaVService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_ServiceLocator_Oqd5g0tService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_ServiceLocator_FHeGgPService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_ServiceLocator_96stvkvService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_ServiceLocator_1vYpZ1B_KernelregisterContainerConfigurationService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_ServiceLocator_1vYpZ1B_KernelloadRoutesService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_ServiceLocator_1vYpZ1BService.php';
+require __DIR__.'/ContainerO9u2Xlx/getSecurityControllerloginService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Security_RequestMatcher_QZDP5mDService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Messenger_SigningSerializer_SigningKeyService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Messenger_HandlerDescriptor_JyyWvHwService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Messenger_HandlerDescriptor_GEx8y9aService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Messenger_HandlerDescriptor_WG_ORBvService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Messenger_HandlerDescriptor_UKIJHilService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Messenger_HandlerDescriptor_Qv3faSNService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Messenger_HandlerDescriptor_NumTeF8Service.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Messenger_HandlerDescriptor_EXsqOW5Service.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Messenger_HandlerDescriptor_Dkv9sRYService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Messenger_HandlerDescriptor_Die6BxeService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Debug_ValueResolver_Security_UserValueResolverService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Debug_ValueResolver_Security_SecurityTokenValueResolverService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Debug_ValueResolver_Doctrine_Orm_EntityValueResolverService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Debug_ValueResolver_ArgumentResolver_VariadicService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Debug_ValueResolver_ArgumentResolver_SessionService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Debug_ValueResolver_ArgumentResolver_ServiceService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Debug_ValueResolver_ArgumentResolver_RequestPayloadService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Debug_ValueResolver_ArgumentResolver_RequestAttributeService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Debug_ValueResolver_ArgumentResolver_RequestService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Debug_ValueResolver_ArgumentResolver_QueryParameterValueResolverService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Debug_ValueResolver_ArgumentResolver_NotTaggedControllerService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Debug_ValueResolver_ArgumentResolver_DefaultService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Debug_ValueResolver_ArgumentResolver_DatetimeService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Debug_ValueResolver_ArgumentResolver_BackedEnumResolverService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Debug_Security_Voter_Security_Access_RoleHierarchyVoterService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Debug_Security_Voter_Security_Access_ExpressionVoterService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Debug_Security_Voter_Security_Access_ClosureVoterService.php';
+require __DIR__.'/ContainerO9u2Xlx/get_Debug_Security_Voter_Security_Access_AuthenticatedVoterService.php';
+=======
 (require __DIR__.'/App_KernelDevDebugContainer.php')->set(\ContainerQ62HVt8\App_KernelDevDebugContainer::class, null);
 require __DIR__.'/ContainerQ62HVt8/getWebProfiler_Controller_RouterService.php';
 require __DIR__.'/ContainerQ62HVt8/getWebProfiler_Controller_ProfilerService.php';
@@ -189,6 +399,7 @@ require __DIR__.'/ContainerQ62HVt8/get_Debug_Security_Voter_Security_Access_Simp
 require __DIR__.'/ContainerQ62HVt8/get_Debug_Security_Voter_Security_Access_ExpressionVoterService.php';
 require __DIR__.'/ContainerQ62HVt8/get_Debug_Security_Voter_Security_Access_ClosureVoterService.php';
 require __DIR__.'/ContainerQ62HVt8/get_Debug_Security_Voter_Security_Access_AuthenticatedVoterService.php';
+>>>>>>> main
 
 $classes = [];
 $classes[] = 'Symfony\Bundle\FrameworkBundle\FrameworkBundle';
@@ -230,7 +441,11 @@ $classes[] = 'Symfony\Component\Security\Core\Authorization\Voter\AuthenticatedV
 $classes[] = 'Symfony\Component\Security\Core\Authorization\Voter\ClosureVoter';
 $classes[] = 'Symfony\Component\Security\Core\Authorization\Voter\ExpressionVoter';
 $classes[] = 'Symfony\Component\Security\Core\Authorization\ExpressionLanguage';
+<<<<<<< HEAD
+$classes[] = 'Symfony\Component\Security\Core\Authorization\Voter\RoleHierarchyVoter';
+=======
 $classes[] = 'Symfony\Component\Security\Core\Authorization\Voter\RoleVoter';
+>>>>>>> main
 $classes[] = 'Symfony\Component\HttpKernel\Controller\ArgumentResolver\TraceableValueResolver';
 $classes[] = 'Symfony\Component\HttpKernel\Controller\ArgumentResolver\BackedEnumValueResolver';
 $classes[] = 'Symfony\Component\HttpKernel\Controller\ArgumentResolver\DateTimeValueResolver';
@@ -247,6 +462,12 @@ $classes[] = 'Symfony\Component\ExpressionLanguage\ExpressionLanguage';
 $classes[] = 'Symfony\Bridge\Doctrine\Attribute\MapEntity';
 $classes[] = 'Symfony\Component\Security\Http\Controller\SecurityTokenValueResolver';
 $classes[] = 'Symfony\Component\Security\Http\Controller\UserValueResolver';
+<<<<<<< HEAD
+$classes[] = 'Doctrine\Bundle\DoctrineBundle\Mapping\MappingDriver';
+$classes[] = 'Doctrine\Persistence\Mapping\Driver\MappingDriverChain';
+$classes[] = 'Symfony\Component\DependencyInjection\ServiceLocator';
+=======
+>>>>>>> main
 $classes[] = 'Symfony\Component\Messenger\Handler\HandlerDescriptor';
 $classes[] = 'Symfony\Component\Process\Messenger\RunProcessMessageHandler';
 $classes[] = 'Symfony\Component\Notifier\Messenger\MessageHandler';
@@ -260,12 +481,27 @@ $classes[] = 'Symfony\Component\Messenger\Handler\RedispatchMessageHandler';
 $classes[] = 'Symfony\Component\Messenger\Transport\Serialization\PhpSerializer';
 $classes[] = 'Symfony\Component\HttpFoundation\ChainRequestMatcher';
 $classes[] = 'Symfony\Component\HttpFoundation\RequestMatcher\PathRequestMatcher';
+<<<<<<< HEAD
+$classes[] = 'Symfony\Component\Messenger\Transport\Serialization\SigningSerializer';
+$classes[] = 'Symfony\Component\String\LazyString';
+$classes[] = 'Symfony\Component\HttpKernel\Debug\VirtualRequestStack';
+$classes[] = 'App\Controller\EmployeeController';
+$classes[] = 'App\Controller\HealthController';
+$classes[] = 'App\Controller\HomeController';
+$classes[] = 'App\Controller\RegistrationController';
+$classes[] = 'App\Controller\SecurityController';
+$classes[] = 'App\EventListener\LoginSuccessListener';
+$classes[] = 'App\Form\RegistrationFormType';
+$classes[] = 'App\Repository\ProductRepository';
+$classes[] = 'App\Repository\UserRepository';
+=======
 $classes[] = 'Symfony\Component\DependencyInjection\ServiceLocator';
 $classes[] = 'Symfony\Component\Messenger\Transport\Serialization\SigningSerializer';
 $classes[] = 'Symfony\Component\String\LazyString';
 $classes[] = 'Symfony\Component\HttpKernel\Debug\VirtualRequestStack';
 $classes[] = 'App\Controller\HomeController';
 $classes[] = 'App\Repository\ProductRepository';
+>>>>>>> main
 $classes[] = 'Symfony\Bundle\FrameworkBundle\Controller\RedirectController';
 $classes[] = 'Symfony\Bundle\FrameworkBundle\Controller\TemplateController';
 $classes[] = 'Symfony\Component\HttpKernel\Controller\ArgumentResolver\RequestPayloadValueResolver';
@@ -318,12 +554,19 @@ $classes[] = 'Symfony\Bridge\Monolog\Processor\DebugProcessor';
 $classes[] = 'Symfony\Component\Security\Core\Authorization\TraceableAccessDecisionManager';
 $classes[] = 'Symfony\Component\Security\Core\Authorization\AccessDecisionManager';
 $classes[] = 'Symfony\Component\Security\Core\Authorization\Strategy\AffirmativeStrategy';
+<<<<<<< HEAD
+$classes[] = 'Symfony\Component\Security\Http\Authenticator\Debug\TraceableAuthenticator';
+=======
+>>>>>>> main
 $classes[] = 'Symfony\Component\EventDispatcher\Debug\TraceableEventDispatcher';
 $classes[] = 'Symfony\Component\EventDispatcher\EventDispatcher';
 $classes[] = 'Symfony\Bundle\SecurityBundle\Debug\TraceableFirewallListener';
 $classes[] = 'Symfony\Component\Security\Http\Authenticator\Debug\TraceableAuthenticatorManagerListener';
 $classes[] = 'Symfony\Component\Security\Http\Firewall\AuthenticatorManagerListener';
+<<<<<<< HEAD
+=======
 $classes[] = 'Symfony\Component\Security\Http\Authentication\AuthenticatorManager';
+>>>>>>> main
 $classes[] = 'Symfony\Bundle\SecurityBundle\EventListener\VoteListener';
 $classes[] = 'Symfony\Component\Serializer\Debug\TraceableSerializer';
 $classes[] = 'Symfony\Component\Serializer\Serializer';
@@ -360,6 +603,40 @@ $classes[] = 'Symfony\Component\DependencyInjection\Config\ContainerParametersRe
 $classes[] = 'Symfony\Component\HttpKernel\EventListener\DisallowRobotsIndexingListener';
 $classes[] = 'Doctrine\Bundle\DoctrineBundle\Registry';
 $classes[] = 'Doctrine\DBAL\Connection';
+<<<<<<< HEAD
+$classes[] = 'Doctrine\DBAL\Types\AsciiStringType';
+$classes[] = 'Doctrine\DBAL\Types\BigIntType';
+$classes[] = 'Doctrine\DBAL\Types\BinaryType';
+$classes[] = 'Doctrine\DBAL\Types\BlobType';
+$classes[] = 'Doctrine\DBAL\Types\BooleanType';
+$classes[] = 'Doctrine\DBAL\Types\DateType';
+$classes[] = 'Doctrine\DBAL\Types\DateImmutableType';
+$classes[] = 'Doctrine\DBAL\Types\DateIntervalType';
+$classes[] = 'Doctrine\DBAL\Types\DateTimeType';
+$classes[] = 'Doctrine\DBAL\Types\DateTimeImmutableType';
+$classes[] = 'Doctrine\DBAL\Types\DateTimeUtcType';
+$classes[] = 'Doctrine\DBAL\Types\DateTimeUtcImmutableType';
+$classes[] = 'Doctrine\DBAL\Types\DateTimeTzType';
+$classes[] = 'Doctrine\DBAL\Types\DateTimeTzImmutableType';
+$classes[] = 'Doctrine\DBAL\Types\DecimalType';
+$classes[] = 'Doctrine\DBAL\Types\NumberType';
+$classes[] = 'Doctrine\DBAL\Types\EnumType';
+$classes[] = 'Doctrine\DBAL\Types\FloatType';
+$classes[] = 'Doctrine\DBAL\Types\GuidType';
+$classes[] = 'Doctrine\DBAL\Types\IntegerType';
+$classes[] = 'Doctrine\DBAL\Types\JsonType';
+$classes[] = 'Doctrine\DBAL\Types\JsonObjectType';
+$classes[] = 'Doctrine\DBAL\Types\JsonbType';
+$classes[] = 'Doctrine\DBAL\Types\JsonbObjectType';
+$classes[] = 'Doctrine\DBAL\Types\SimpleArrayType';
+$classes[] = 'Doctrine\DBAL\Types\SmallFloatType';
+$classes[] = 'Doctrine\DBAL\Types\SmallIntType';
+$classes[] = 'Doctrine\DBAL\Types\StringType';
+$classes[] = 'Doctrine\DBAL\Types\TextType';
+$classes[] = 'Doctrine\DBAL\Types\TimeType';
+$classes[] = 'Doctrine\DBAL\Types\TimeImmutableType';
+=======
+>>>>>>> main
 $classes[] = 'Doctrine\Bundle\DoctrineBundle\ConnectionFactory';
 $classes[] = 'Doctrine\DBAL\Configuration';
 $classes[] = 'Doctrine\DBAL\Schema\DefaultSchemaManagerFactory';
@@ -367,14 +644,21 @@ $classes[] = 'Doctrine\Bundle\DoctrineBundle\Dbal\SchemaAssetsFilterManager';
 $classes[] = 'Doctrine\DBAL\Logging\Middleware';
 $classes[] = 'Doctrine\Bundle\DoctrineBundle\Middleware\DebugMiddleware';
 $classes[] = 'Doctrine\Bundle\DoctrineBundle\Middleware\IdleConnectionMiddleware';
+<<<<<<< HEAD
+$classes[] = 'Doctrine\Bundle\DoctrineBundle\Dbal\TypeProviderGlobalFallback';
+=======
+>>>>>>> main
 $classes[] = 'Doctrine\DBAL\Tools\DsnParser';
 $classes[] = 'Symfony\Bridge\Doctrine\ContainerAwareEventManager';
 $classes[] = 'Symfony\Bridge\Doctrine\Middleware\IdleConnection\Listener';
 $classes[] = 'Doctrine\Bundle\DoctrineBundle\Middleware\BacktraceDebugDataHolder';
 $classes[] = 'Doctrine\ORM\Mapping\Driver\AttributeDriver';
 $classes[] = 'Doctrine\ORM\Configuration';
+<<<<<<< HEAD
+=======
 $classes[] = 'Doctrine\Bundle\DoctrineBundle\Mapping\MappingDriver';
 $classes[] = 'Doctrine\Persistence\Mapping\Driver\MappingDriverChain';
+>>>>>>> main
 $classes[] = 'Doctrine\ORM\Mapping\UnderscoreNamingStrategy';
 $classes[] = 'Doctrine\ORM\Mapping\DefaultQuoteStrategy';
 $classes[] = 'Doctrine\ORM\Mapping\DefaultTypedFieldMapper';
@@ -382,7 +666,11 @@ $classes[] = 'Doctrine\Bundle\DoctrineBundle\Mapping\ContainerEntityListenerReso
 $classes[] = 'Doctrine\Bundle\DoctrineBundle\Repository\ContainerRepositoryFactory';
 $classes[] = 'Doctrine\ORM\Proxy\Autoloader';
 $classes[] = 'Doctrine\ORM\EntityManager';
+<<<<<<< HEAD
+$classes[] = 'Doctrine\Bundle\DoctrineBundle\PropertyInfo\DoctrineExtractor';
+=======
 $classes[] = 'Symfony\Bridge\Doctrine\PropertyInfo\DoctrineExtractor';
+>>>>>>> main
 $classes[] = 'Doctrine\ORM\Tools\AttachEntityListenersListener';
 $classes[] = 'Doctrine\Bundle\DoctrineBundle\ManagerConfigurator';
 $classes[] = 'Symfony\Bridge\Doctrine\SchemaListener\DoctrineDbalCacheAdapterSchemaListener';
@@ -399,10 +687,17 @@ $classes[] = 'Doctrine\Bundle\MigrationsBundle\EventListener\SchemaFilterListene
 $classes[] = 'Symfony\Component\HttpKernel\Controller\ErrorController';
 $classes[] = 'Symfony\Component\ErrorHandler\ErrorRenderer\SerializerErrorRenderer';
 $classes[] = 'Symfony\Component\ErrorHandler\ErrorRenderer\ErrorRendererInterface';
+<<<<<<< HEAD
+$classes[] = 'Symfony\Component\ErrorHandler\ErrorRenderer\HtmlErrorRenderer';
+$classes[] = 'Symfony\Component\DependencyInjection\Argument\LazyClosure';
+$classes[] = 'Symfony\Component\ErrorHandler\ErrorRenderer\CliErrorRenderer';
+$classes[] = 'Symfony\Bundle\FrameworkBundle\ErrorHandler\ErrorRenderer\RuntimeModeErrorRendererSelector';
+=======
 $classes[] = 'Symfony\Bundle\FrameworkBundle\ErrorHandler\ErrorRenderer\RuntimeModeErrorRendererSelector';
 $classes[] = 'Symfony\Component\ErrorHandler\ErrorRenderer\HtmlErrorRenderer';
 $classes[] = 'Symfony\Component\DependencyInjection\Argument\LazyClosure';
 $classes[] = 'Symfony\Component\ErrorHandler\ErrorRenderer\CliErrorRenderer';
+>>>>>>> main
 $classes[] = 'Symfony\Component\HttpKernel\Debug\TraceableEventDispatcher';
 $classes[] = 'Symfony\Component\HttpKernel\EventListener\ErrorListener';
 $classes[] = 'Symfony\Component\Form\ChoiceList\Factory\CachingFactoryDecorator';
@@ -410,7 +705,10 @@ $classes[] = 'Symfony\Component\Form\ChoiceList\Factory\PropertyAccessDecorator'
 $classes[] = 'Symfony\Component\Form\ChoiceList\Factory\DefaultChoiceListFactory';
 $classes[] = 'Symfony\Component\Form\FormFactory';
 $classes[] = 'Symfony\Component\Form\Extension\PasswordHasher\EventListener\PasswordHasherListener';
+<<<<<<< HEAD
+=======
 $classes[] = 'Symfony\Component\PasswordHasher\Hasher\UserPasswordHasher';
+>>>>>>> main
 $classes[] = 'Symfony\Component\Form\FormRegistry';
 $classes[] = 'Symfony\Component\Form\Extension\DependencyInjection\DependencyInjectionExtension';
 $classes[] = 'Symfony\Component\Form\Extension\DataCollector\Proxy\ResolvedTypeFactoryDataCollectorProxy';
@@ -507,6 +805,10 @@ $classes[] = 'Symfony\Component\HttpKernel\EventListener\ResponseListener';
 $classes[] = 'Symfony\Bundle\FrameworkBundle\Routing\Router';
 $classes[] = 'Symfony\Component\Routing\Matcher\ExpressionLanguageProvider';
 $classes[] = 'Symfony\Component\Routing\RequestContext';
+<<<<<<< HEAD
+$classes[] = 'Symfony\Bundle\FrameworkBundle\Routing\RequestContextResetter';
+=======
+>>>>>>> main
 $classes[] = 'Symfony\Component\HttpKernel\EventListener\RouterListener';
 $classes[] = 'Symfony\Bundle\FrameworkBundle\Routing\DelegatingLoader';
 $classes[] = 'Symfony\Component\Config\Loader\LoaderResolver';
@@ -527,6 +829,14 @@ $classes[] = 'Symfony\Bundle\FrameworkBundle\Secrets\SodiumVault';
 $classes[] = 'Symfony\Component\Security\Http\Firewall\AccessListener';
 $classes[] = 'Symfony\Component\Security\Http\AccessMap';
 $classes[] = 'Symfony\Component\Security\Core\Authentication\AuthenticationTrustResolver';
+<<<<<<< HEAD
+$classes[] = 'Symfony\Component\Security\Http\Authentication\AuthenticationUtils';
+$classes[] = 'Symfony\Component\Security\Http\Authenticator\FormLoginAuthenticator';
+$classes[] = 'Symfony\Component\Security\Http\Authentication\DefaultAuthenticationSuccessHandler';
+$classes[] = 'Symfony\Component\Security\Http\Authentication\DefaultAuthenticationFailureHandler';
+$classes[] = 'Symfony\Component\Security\Http\Authentication\AuthenticatorManager';
+=======
+>>>>>>> main
 $classes[] = 'Symfony\Component\Security\Core\Authorization\AuthorizationChecker';
 $classes[] = 'Symfony\Component\Security\Http\Firewall\ChannelListener';
 $classes[] = 'Symfony\Component\Security\Http\Firewall\ContextListener';
@@ -535,10 +845,19 @@ $classes[] = 'Symfony\Component\Security\Csrf\CsrfTokenManager';
 $classes[] = 'Symfony\Component\Security\Csrf\TokenGenerator\UriSafeTokenGenerator';
 $classes[] = 'Symfony\Component\Security\Csrf\TokenStorage\SessionTokenStorage';
 $classes[] = 'Symfony\Bundle\SecurityBundle\Security\FirewallMap';
+<<<<<<< HEAD
+$classes[] = 'Symfony\Bundle\SecurityBundle\Security\FirewallConfig';
+$classes[] = 'Symfony\Bundle\SecurityBundle\Security\FirewallContext';
+$classes[] = 'Symfony\Bundle\SecurityBundle\Security\LazyFirewallContext';
+$classes[] = 'Symfony\Component\Security\Http\Firewall\ExceptionListener';
+$classes[] = 'Symfony\Component\Security\Http\Firewall\LogoutListener';
+$classes[] = 'Symfony\Bundle\SecurityBundle\Security';
+=======
 $classes[] = 'Symfony\Bundle\SecurityBundle\Security\FirewallContext';
 $classes[] = 'Symfony\Bundle\SecurityBundle\Security\FirewallConfig';
 $classes[] = 'Symfony\Bundle\SecurityBundle\Security\LazyFirewallContext';
 $classes[] = 'Symfony\Component\Security\Http\Firewall\ExceptionListener';
+>>>>>>> main
 $classes[] = 'Symfony\Component\Security\Http\HttpUtils';
 $classes[] = 'Symfony\Component\Security\Http\EventListener\CheckCredentialsListener';
 $classes[] = 'Symfony\Component\Security\Http\EventListener\CsrfProtectionListener';
@@ -547,15 +866,27 @@ $classes[] = 'Symfony\Component\Security\Http\EventListener\PasswordMigratingLis
 $classes[] = 'Symfony\Component\Security\Http\EventListener\SessionStrategyListener';
 $classes[] = 'Symfony\Component\Security\Http\Session\SessionAuthenticationStrategy';
 $classes[] = 'Symfony\Component\Security\Http\EventListener\UserCheckerListener';
+<<<<<<< HEAD
+$classes[] = 'Symfony\Component\Security\Http\EventListener\CsrfTokenClearingLogoutListener';
+$classes[] = 'Symfony\Component\Security\Http\EventListener\DefaultLogoutListener';
+$classes[] = 'Symfony\Component\Security\Http\EventListener\SessionLogoutListener';
+=======
 $classes[] = 'Symfony\Component\Security\Core\User\InMemoryUserChecker';
 $classes[] = 'Symfony\Component\Security\Http\EventListener\CsrfTokenClearingLogoutListener';
+>>>>>>> main
 $classes[] = 'Symfony\Component\Security\Http\Logout\LogoutUrlGenerator';
 $classes[] = 'Symfony\Component\PasswordHasher\Hasher\PasswordHasherFactory';
 $classes[] = 'Symfony\Component\Security\Core\Role\RoleHierarchy';
 $classes[] = 'Symfony\Bundle\SecurityBundle\Routing\LogoutRouteLoader';
 $classes[] = 'Symfony\Component\Security\Core\Authentication\Token\Storage\UsageTrackingTokenStorage';
 $classes[] = 'Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorage';
+<<<<<<< HEAD
+$classes[] = 'Symfony\Bridge\Doctrine\Security\User\EntityUserProvider';
+$classes[] = 'Symfony\Component\Security\Core\User\InMemoryUserChecker';
+$classes[] = 'Symfony\Component\PasswordHasher\Hasher\UserPasswordHasher';
+=======
 $classes[] = 'Symfony\Component\Security\Core\User\InMemoryUserProvider';
+>>>>>>> main
 $classes[] = 'Symfony\Component\Security\Core\Validator\Constraints\UserPasswordValidator';
 $classes[] = 'Symfony\Component\Serializer\DataCollector\SerializerDataCollector';
 $classes[] = 'Symfony\Component\Serializer\Mapping\Loader\AttributeLoader';
@@ -627,8 +958,11 @@ $classes[] = 'Symfony\Bridge\Twig\Extension\LogoutUrlExtension';
 $classes[] = 'Symfony\Bridge\Twig\Extension\SecurityExtension';
 $classes[] = 'Symfony\Component\Security\Http\Impersonate\ImpersonateUrlGenerator';
 $classes[] = 'Doctrine\Bundle\DoctrineBundle\Twig\DoctrineExtension';
+<<<<<<< HEAD
+=======
 $classes[] = 'Symfony\Bundle\WebProfilerBundle\Twig\WebProfilerExtension';
 $classes[] = 'Symfony\Component\VarDumper\Dumper\HtmlDumper';
+>>>>>>> main
 $classes[] = 'Symfony\Bundle\WebProfilerBundle\Profiler\CodeExtension';
 $classes[] = 'Symfony\UX\Turbo\Twig\TwigExtension';
 $classes[] = 'Symfony\UX\StimulusBundle\Twig\StimulusTwigExtension';
@@ -638,6 +972,11 @@ $classes[] = 'Twig\RuntimeLoader\ContainerRuntimeLoader';
 $classes[] = 'Twig\Extra\TwigExtraBundle\MissingExtensionSuggestor';
 $classes[] = 'Symfony\Bundle\TwigBundle\DependencyInjection\Configurator\EnvironmentConfigurator';
 $classes[] = 'Symfony\Bridge\Twig\ErrorRenderer\TwigErrorRenderer';
+<<<<<<< HEAD
+$classes[] = 'Symfony\Bundle\WebProfilerBundle\Twig\WebProfilerExtension';
+$classes[] = 'Symfony\Component\VarDumper\Dumper\HtmlDumper';
+=======
+>>>>>>> main
 $classes[] = 'Symfony\Bridge\Twig\Form\TwigRendererEngine';
 $classes[] = 'Symfony\Component\Form\FormRenderer';
 $classes[] = 'Symfony\Component\Mailer\EventListener\MessageListener';
@@ -680,3 +1019,13 @@ $classes[] = 'Symfony\Bundle\WebProfilerBundle\Csp\NonceGenerator';
 $classes[] = 'Symfony\Bundle\WebProfilerBundle\EventListener\WebDebugToolbarListener';
 
 $preloaded = Preloader::preload($classes);
+<<<<<<< HEAD
+
+$classes = [];
+$classes[] = 'Symfony\\Component\\Routing\\Generator\\CompiledUrlGenerator';
+$classes[] = 'Symfony\\Bundle\\FrameworkBundle\\Routing\\RedirectableCompiledUrlMatcher';
+$classes[] = 'Symfony\\Component\\Validator\\Mapping\\ClassMetadata';
+$classes[] = 'Symfony\\Component\\Form\\Extension\\Validator\\Constraints\\Form';
+$preloaded = Preloader::preload($classes, $preloaded);
+=======
+>>>>>>> main
