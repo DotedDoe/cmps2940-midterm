@@ -245,7 +245,7 @@ const CATALOG_DATA = [
 
     }
 
-  }
+  },
   {
     id: "beignets",
     name: "beignets",
