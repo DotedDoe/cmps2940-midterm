@@ -85,7 +85,3 @@ cddc7e,127.0.0.1,GET,http://127.0.0.1:8000/,1796057767,,200,request
 81684d,127.0.0.1,GET,http://127.0.0.1:8000/,1796057767,,200,request
 dd5b8d,127.0.0.1,GET,http://127.0.0.1:8000/,1796057768,,200,request
 461dd7,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796057772,,200,request
-a50139,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796154566,,200,request
-a4760a,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796154568,b1ccd4,404,request
-b1ccd4,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796154568,,404,request
-1ee1e4,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796154625,,200,request
