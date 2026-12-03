@@ -192,10 +192,34 @@ class ImportCatalogCommand extends Command
                     'allergens' => ['Wheat', 'Egg', 'Dairy']
                 ],
                 'customizable' => null
-            ]
-        ];
+            ],
+            [
+                'slug' => 'beignets',
+                'name' => 'Beignets',
+                'price' => 4.50,
+                'category' => 'breads',
+                'image' => 'images-for-website/bigneighs.png',
+                'description' => 'A New Orleans traditional bread, topped with powdered sugar and some chocolate drizzle if your heart desires.',
+                'nutrition' => [
+                    'servingSize' => '3 beignets (16g)',
+                    'calories' => 527,
+                    'fat' => '11g',
+                    'carbs' => '102g',
+                    'sugar' => '30g',
+                    'protein' => '1g',
+                    'allergens' => ['Wheat', 'Egg', 'Dairy'],
+    ],
+                'customizable' => [
+                    'label' => 'Choose Add-on:',
+                    'options' => [
+                        ['id' => 'choco-hazel', 'name' => 'Chocolate Hazelnut Drizzle', 'priceAdd' => 1.00],
+                        ['id' => 'powdered', 'name' => 'Extra Powdered Sugar', 'priceAdd' => 0.50],
+        ],
+    ],
+]
+        ]
 
-        foreach ($products as $data) {
+          foreach ($products as $data) {
             $product = $this->entityManager
                 ->getRepository(Product::class)
                 ->findOneBy(['slug' => $data['slug']]);

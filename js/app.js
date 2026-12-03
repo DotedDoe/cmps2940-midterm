@@ -246,7 +246,7 @@ const CATALOG_DATA = [
   },
   {
     id: "beignets",
-    name: "beignets",
+    name: "Beignets",
     price: 4.50,
     category: "breads",
     image: "images-for-website/bigneighs.png",
