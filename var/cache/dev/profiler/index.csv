@@ -360,3 +360,19 @@ b13c15,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796315316,,404,request
 098330,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796315321,b8650e,404,request
 b8650e,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796315321,,404,request
 >>>>>>> meow
+da3073,127.0.0.1,GET,http://127.0.0.1:8000/,1796316205,,200,request
+bc9317,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796316207,3d962e,404,request
+3d962e,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796316207,,404,request
+eecc13,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796316210,,200,request
+19d7e2,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796316210,9aeec9,404,request
+9aeec9,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796316210,,404,request
+5070e9,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796316271,a17d69,500,request
+a17d69,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796316275,,500,request
+f2ef17,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796316278,,200,request
+2fa352,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796316278,,200,request
+739b3b,127.0.0.1,GET,http://127.0.0.1:8000/,1796316279,,200,request
+e49cee,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796316282,,200,request
+8d226c,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796316538,,200,request
+460af7,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796316542,,200,request
+ac87f5,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796316543,08946f,404,request
+08946f,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796316543,,404,request
