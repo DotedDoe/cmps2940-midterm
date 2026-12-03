@@ -234,3 +234,12 @@ bc22e7,127.0.0.1,GET,http://127.0.0.1:8000/create.html,1794947570,,404,request
 995cdb,127.0.0.1,GET,http://127.0.0.1:8000/create.html,1794947571,,404,request
 b5cffc,127.0.0.1,GET,http://127.0.0.1:8000/about-us.html,1794947573,1e2614,404,request
 1e2614,127.0.0.1,GET,http://127.0.0.1:8000/about-us.html,1794947573,,404,request
+4f827d,127.0.0.1,GET,http://127.0.0.1:8000/,1796291223,,200,request
+7f0848,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796291228,bf7682,404,request
+bf7682,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796291228,,404,request
+82f80b,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796291229,8ce4cf,500,request
+8ce4cf,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796291229,,500,request
+f0ba12,127.0.0.1,GET,http://127.0.0.1:8000/cart.html,1796291565,55491e,404,request
+55491e,127.0.0.1,GET,http://127.0.0.1:8000/cart.html,1796291565,,404,request
+424522,127.0.0.1,GET,http://127.0.0.1:8000/login.html,1796291570,ac578c,404,request
+ac578c,127.0.0.1,GET,http://127.0.0.1:8000/login.html,1796291570,,404,request
