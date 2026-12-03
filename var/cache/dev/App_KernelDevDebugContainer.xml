@@ -9,8 +9,8 @@
     <parameter key="kernel.runtime_mode.cli">%env(not:default:kernel.runtime_mode.web:)%</parameter>
     <parameter key="kernel.runtime_mode.worker">%env(bool:default::key:worker:default:kernel.runtime_mode:)%</parameter>
     <parameter key="kernel.debug">true</parameter>
-    <parameter key="kernel.build_dir">C:/Users/madee/cmps2940-midterm-1/var/cache/dev</parameter>
-    <parameter key="kernel.cache_dir">C:/Users/madee/cmps2940-midterm-1/var/cache/dev</parameter>
+    <parameter key="kernel.build_dir">C:\Users\madee\cmps2940-midterm-1\var\cache\dev</parameter>
+    <parameter key="kernel.cache_dir">C:\Users\madee\cmps2940-midterm-1\var\cache\dev</parameter>
     <parameter key="kernel.logs_dir">C:\Users\madee\cmps2940-midterm-1\var\log</parameter>
     <parameter key="kernel.bundles" type="collection">
       <parameter key="FrameworkBundle">Symfony\Bundle\FrameworkBundle\FrameworkBundle</parameter>
@@ -164,15 +164,15 @@
     <parameter key="translator.logging">false</parameter>
     <parameter key="translator.default_path">C:\Users\madee\cmps2940-midterm-1/translations</parameter>
     <parameter key="debug.error_handler.throw_at">-1</parameter>
-    <parameter key="debug.container.dump">C:/Users/madee/cmps2940-midterm-1/var/cache/dev/App_KernelDevDebugContainer.xml</parameter>
+    <parameter key="debug.container.dump">C:\Users\madee\cmps2940-midterm-1\var\cache\dev/App_KernelDevDebugContainer.xml</parameter>
     <parameter key="router.request_context.host">localhost</parameter>
     <parameter key="router.request_context.scheme">http</parameter>
     <parameter key="router.request_context.base_url">%env(DEFAULT_URI)%</parameter>
     <parameter key="router.resource">kernel::loadRoutes</parameter>
-    <parameter key="router.cache_dir">C:/Users/madee/cmps2940-midterm-1/var/cache/dev</parameter>
+    <parameter key="router.cache_dir">C:\Users\madee\cmps2940-midterm-1\var\cache\dev</parameter>
     <parameter key="request_listener.http_port">80</parameter>
     <parameter key="request_listener.https_port">443</parameter>
-    <parameter key="serializer.mapping.cache.file">C:/Users/madee/cmps2940-midterm-1/var/cache/dev/serialization.php</parameter>
+    <parameter key="serializer.mapping.cache.file">C:\Users\madee\cmps2940-midterm-1\var\cache\dev/serialization.php</parameter>
     <parameter key=".serializer.named_serializers" type="collection"/>
     <parameter key="cache.prefix.seed">_C:\Users\madee\cmps2940-midterm-1.App_KernelDevDebugContainer</parameter>
     <parameter key="session.metadata.storage_key">_sf2_meta</parameter>
@@ -191,11 +191,11 @@
       <parameter key="data-controller">csrf-protection</parameter>
     </parameter>
     <parameter key=".form.type_extension.csrf.token_id">submit</parameter>
-    <parameter key="validator.mapping.cache.file">C:/Users/madee/cmps2940-midterm-1/var/cache/dev/validation.php</parameter>
+    <parameter key="validator.mapping.cache.file">C:\Users\madee\cmps2940-midterm-1\var\cache\dev/validation.php</parameter>
     <parameter key="validator.translation_domain">validators</parameter>
     <parameter key="profiler_listener.only_exceptions">false</parameter>
     <parameter key="profiler_listener.only_main_requests">false</parameter>
-    <parameter key="profiler.storage.dsn">file:C:/Users/madee/cmps2940-midterm-1/var/cache/dev/profiler</parameter>
+    <parameter key="profiler.storage.dsn">file:C:\Users\madee\cmps2940-midterm-1\var\cache\dev/profiler</parameter>
     <parameter key="doctrine.entity_managers" type="collection">
       <parameter key="default">doctrine.orm.default_entity_manager</parameter>
     </parameter>
@@ -387,6 +387,14 @@
         <argument>Import Cookie Time products into the database</argument>
       </call>
     </service>
+    <service id="App\Controller\CheckoutController" class="App\Controller\CheckoutController" public="true" autowire="true" autoconfigure="true">
+      <tag name="controller.service_arguments"/>
+      <tag name="routing.controller"/>
+      <tag name="container.service_subscriber"/>
+      <call method="setContainer">
+        <argument type="service" id=".service_locator.TJNRSaV.App\Controller\CheckoutController"/>
+      </call>
+    </service>
     <service id="App\Controller\EmployeeController" class="App\Controller\EmployeeController" public="true" autowire="true" autoconfigure="true">
       <tag name="controller.service_arguments"/>
       <tag name="routing.controller"/>
@@ -427,6 +435,15 @@
         <argument type="service" id=".service_locator.TJNRSaV.App\Controller\SecurityController"/>
       </call>
     </service>
+    <service id="App\Controller\StripeWebhookController" class="App\Controller\StripeWebhookController" public="true" autowire="true" autoconfigure="true">
+      <tag name="controller.service_arguments"/>
+      <tag name="routing.controller"/>
+      <tag name="container.service_subscriber"/>
+      <call method="setContainer">
+        <argument type="service" id=".service_locator.TJNRSaV.App\Controller\StripeWebhookController"/>
+      </call>
+    </service>
+    <service id="App\Dto\CheckoutData" class="App\Dto\CheckoutData" autowire="true" autoconfigure="true"/>
     <service id="App\Entity\Order" class="App\Entity\Order" autowire="true" autoconfigure="true">
       <tag name="container.excluded" source="because it's a Doctrine entity"/>
       <tag name="container.excluded" source="with #[Doctrine\ORM\Mapping\Entity] attribute"/>
@@ -443,11 +460,14 @@
       <tag name="container.excluded" source="because it's a Doctrine entity"/>
       <tag name="container.excluded" source="with #[Doctrine\ORM\Mapping\Entity] attribute"/>
     </service>
+    <service id="App\Enum\OrderStatus" class="App\Enum\OrderStatus" autowire="true" autoconfigure="true">
+      <tag name="container.excluded" source="because it's an enum"/>
+    </service>
+    <service id="App\Enum\PaymentStatus" class="App\Enum\PaymentStatus" autowire="true" autoconfigure="true">
+      <tag name="container.excluded" source="because it's an enum"/>
+    </service>
     <service id="App\EventListener\LoginSuccessListener" class="App\EventListener\LoginSuccessListener" autowire="true" autoconfigure="true">
       <tag name="kernel.event_listener" event="" method="" priority="0" dispatcher=""/>
-    </service>
-    <service id="App\Form\OrderStatus" class="App\Form\OrderStatus" autowire="true" autoconfigure="true">
-      <tag name="container.error" message="The autoloader expected class &quot;App\Form\OrderStatus&quot; to be defined in file &quot;C:\Users\madee\cmps2940-midterm-1\vendor\composer/../../src\Form\OrderStatus.php&quot;. The file was found but the class was not in it, the class name or namespace probably has a typo."/>
     </service>
     <service id="App\Form\RegistrationFormType" class="App\Form\RegistrationFormType" autowire="true" autoconfigure="true">
       <tag name="form.type" csrf_token_id="%.form.type_extension.csrf.token_id%"/>
@@ -459,6 +479,18 @@
     <service id="App\Repository\UserRepository" class="App\Repository\UserRepository" autowire="true" autoconfigure="true">
       <tag name="doctrine.repository_service"/>
       <argument type="service" id="doctrine"/>
+    </service>
+    <service id="App\Service\CheckoutException" class="App\Service\CheckoutException" autowire="true" autoconfigure="true">
+      <tag name="container.error" message="Cannot autowire service &quot;App\Service\CheckoutException&quot;: argument &quot;$message&quot; of method &quot;__construct()&quot; is type-hinted &quot;string&quot;, you should configure its value explicitly."/>
+    </service>
+    <service id="App\Service\CheckoutService" class="App\Service\CheckoutService" autowire="true" autoconfigure="true">
+      <argument type="service" id="App\Repository\ProductRepository"/>
+      <argument type="service" id="doctrine.orm.default_entity_manager"/>
+    </service>
+    <service id="App\Service\StripePayments" class="App\Service\StripePayments" autowire="true" autoconfigure="true">
+      <argument type="service" id="doctrine.orm.default_entity_manager"/>
+      <argument>%env(default::default::STRIPE_SECRET_KEY)%</argument>
+      <argument>%env(default::default::STRIPE_WEBHOOK_SECRET)%</argument>
     </service>
     <service id="argument_metadata_factory" class="Symfony\Component\HttpKernel\ControllerMetadata\ArgumentMetadataFactory"/>
     <service id="argument_resolver.backed_enum_resolver" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\BackedEnumValueResolver">
@@ -488,7 +520,7 @@
     </service>
     <service id="argument_resolver.service" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver">
       <tag name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver" priority="-50">controller.argument_value_resolver</tag>
-      <argument type="service" id=".service_locator.F_HeGgP"/>
+      <argument type="service" id=".service_locator.XYMcZCx"/>
     </service>
     <service id="argument_resolver.default" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver">
       <tag name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver" priority="-100">controller.argument_value_resolver</tag>
@@ -602,7 +634,7 @@
       <tag name="container.no_preload"/>
       <argument type="tagged_iterator" tag="kernel.cache_warmer"/>
       <argument>true</argument>
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/App_KernelDevDebugContainerDeprecations.log</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/App_KernelDevDebugContainerDeprecations.log</argument>
     </service>
     <service id="cache_clearer" class="Symfony\Component\HttpKernel\CacheClearer\ChainCacheClearer">
       <argument type="tagged_iterator" tag="kernel.cache_clearer"/>
@@ -1731,7 +1763,7 @@
       <argument/>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/pools/system</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/pools/system</argument>
       <argument type="service" id="monolog.logger.cache" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
@@ -1961,7 +1993,7 @@
       <tag name="kernel.reset" method="reset" on_invalid="ignore"/>
       <tag name="container.decorator" id="asset_mapper.mapped_asset_factory" inner="asset_mapper.cached_mapped_asset_factory.inner"/>
       <argument type="service" id="asset_mapper.cached_mapped_asset_factory.inner"/>
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/asset_mapper</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/asset_mapper</argument>
       <argument>true</argument>
     </service>
     <service id="asset_mapper.repository" class="Symfony\Component\AssetMapper\AssetMapperRepository">
@@ -2364,7 +2396,7 @@
         </argument>
       </argument>
       <argument type="collection">
-        <argument key="cache_dir">C:/Users/madee/cmps2940-midterm-1/var/cache/dev/translations</argument>
+        <argument key="cache_dir">C:\Users\madee\cmps2940-midterm-1\var\cache\dev/translations</argument>
         <argument key="debug">true</argument>
         <argument key="resource_files" type="collection">
           <argument key="af" type="collection">
@@ -3696,7 +3728,7 @@
     </service>
     <service id="argument_resolver.not_tagged_controller" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\NotTaggedControllerValueResolver">
       <tag name="controller.argument_value_resolver" priority="-200"/>
-      <argument type="service" id=".service_locator.F_HeGgP"/>
+      <argument type="service" id=".service_locator.XYMcZCx"/>
     </service>
     <service id="debug.log_processor" class="Symfony\Bridge\Monolog\Processor\DebugProcessor">
       <tag name="kernel.reset" method="reset"/>
@@ -3778,11 +3810,13 @@
     <service id="routing.loader.attribute.services" class="Symfony\Component\Routing\Loader\AttributeServicesLoader">
       <tag name="routing.loader" priority="-10"/>
       <argument type="collection">
+        <argument>App\Controller\CheckoutController</argument>
         <argument>App\Controller\EmployeeController</argument>
         <argument>App\Controller\HealthController</argument>
         <argument>App\Controller\HomeController</argument>
         <argument>App\Controller\RegistrationController</argument>
         <argument>App\Controller\SecurityController</argument>
+        <argument>App\Controller\StripeWebhookController</argument>
       </argument>
     </service>
     <service id="routing.loader.attribute.directory" class="Symfony\Component\Routing\Loader\AttributeDirectoryLoader">
@@ -3812,7 +3846,7 @@
       <argument type="service" id=".service_locator.6UVxF5Y.router.default"/>
       <argument>kernel::loadRoutes</argument>
       <argument type="collection">
-        <argument key="cache_dir">C:/Users/madee/cmps2940-midterm-1/var/cache/dev</argument>
+        <argument key="cache_dir">C:\Users\madee\cmps2940-midterm-1\var\cache\dev</argument>
         <argument key="debug">true</argument>
         <argument key="generator_class">Symfony\Component\Routing\Generator\CompiledUrlGenerator</argument>
         <argument key="generator_dumper_class">Symfony\Component\Routing\Generator\Dumper\CompiledUrlGeneratorDumper</argument>
@@ -4017,10 +4051,10 @@
       <argument type="collection">
         <argument type="service" id="serializer.mapping.attribute_loader"/>
       </argument>
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/serialization.php</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/serialization.php</argument>
     </service>
     <service id="serializer.mapping.cache.symfony" class="Psr\Cache\CacheItemPoolInterface">
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/serialization.php</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/serialization.php</argument>
       <argument type="service" id="cache.serializer"/>
       <factory class="Symfony\Component\Cache\Adapter\PhpArrayAdapter" method="create"/>
     </service>
@@ -4244,7 +4278,7 @@
       <argument>true</argument>
     </service>
     <service id="session.storage.factory.mock_file" class="Symfony\Component\HttpFoundation\Session\Storage\MockFileSessionStorageFactory">
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/sessions</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/sessions</argument>
       <argument>MOCKSESSID</argument>
       <argument type="service">
         <service class="Symfony\Component\HttpFoundation\Session\Storage\MetadataBag">
@@ -4476,10 +4510,10 @@
     <service id="validator.mapping.cache_warmer" class="Symfony\Bundle\FrameworkBundle\CacheWarmer\ValidatorCacheWarmer">
       <tag name="kernel.cache_warmer"/>
       <argument type="service" id="validator.builder"/>
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/validation.php</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/validation.php</argument>
     </service>
     <service id="validator.mapping.cache.adapter" class="Symfony\Component\Cache\Adapter\PhpArrayAdapter" constructor="create">
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/validation.php</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/validation.php</argument>
       <argument type="service" id="cache.validator"/>
     </service>
     <service id="validator.validator_factory" class="Symfony\Component\Validator\ContainerConstraintValidatorFactory">
@@ -5212,7 +5246,7 @@
       </call>
     </service>
     <service id="profiler.storage" class="Symfony\Component\HttpKernel\Profiler\FileProfilerStorage">
-      <argument>file:C:/Users/madee/cmps2940-midterm-1/var/cache/dev/profiler</argument>
+      <argument>file:C:\Users\madee\cmps2940-midterm-1\var\cache\dev/profiler</argument>
     </service>
     <service id="profiler_listener" class="Symfony\Component\HttpKernel\EventListener\ProfilerListener">
       <tag name="kernel.reset" method="?reset"/>
@@ -5360,7 +5394,7 @@
       <tag name="monolog.logger" channel="profiler"/>
       <tag name="data_collector" template="@WebProfiler/Collector/logger.html.twig" id="logger" priority="300"/>
       <argument type="service" id="monolog.logger.profiler" on-invalid="ignore"/>
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/App_KernelDevDebugContainer</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/App_KernelDevDebugContainer</argument>
       <argument type="service" id=".virtual_request_stack" on-invalid="ignore"/>
     </service>
     <service id="data_collector.time" class="Symfony\Component\HttpKernel\DataCollector\TimeDataCollector">
@@ -6344,7 +6378,7 @@
       <tag name="kernel.reset" method="resetGlobals"/>
       <argument type="service" id="twig.loader.native_filesystem"/>
       <argument type="collection">
-        <argument key="cache">C:/Users/madee/cmps2940-midterm-1/var/cache/dev/twig</argument>
+        <argument key="cache">C:\Users\madee\cmps2940-midterm-1\var\cache\dev/twig</argument>
         <argument key="charset">UTF-8</argument>
         <argument key="debug">true</argument>
         <argument key="strict_variables">true</argument>
@@ -7833,20 +7867,27 @@
         <argument>kernel</argument>
         <argument>App\Command\CreateUserCommand</argument>
         <argument>App\Command\ImportCatalogCommand</argument>
+        <argument>App\Controller\CheckoutController</argument>
         <argument>App\Controller\EmployeeController</argument>
         <argument>App\Controller\HealthController</argument>
         <argument>App\Controller\HomeController</argument>
         <argument>App\Controller\RegistrationController</argument>
         <argument>App\Controller\SecurityController</argument>
+        <argument>App\Controller\StripeWebhookController</argument>
+        <argument>App\Dto\CheckoutData</argument>
         <argument>App\Entity\Order</argument>
         <argument>App\Entity\OrderItem</argument>
         <argument>App\Entity\Product</argument>
         <argument>App\Entity\User</argument>
+        <argument>App\Enum\OrderStatus</argument>
+        <argument>App\Enum\PaymentStatus</argument>
         <argument>App\EventListener\LoginSuccessListener</argument>
-        <argument>App\Form\OrderStatus</argument>
         <argument>App\Form\RegistrationFormType</argument>
         <argument>App\Repository\ProductRepository</argument>
         <argument>App\Repository\UserRepository</argument>
+        <argument>App\Service\CheckoutException</argument>
+        <argument>App\Service\CheckoutService</argument>
+        <argument>App\Service\StripePayments</argument>
         <argument>controller_resolver</argument>
         <argument>argument_metadata_factory</argument>
         <argument>argument_resolver</argument>
@@ -8804,6 +8845,10 @@
         <argument>.instanceof.Symfony\Component\Console\Command\Command.0.App\Command\ImportCatalogCommand</argument>
         <argument>.instanceof.App\Command\ImportCatalogCommand.0.App\Command\ImportCatalogCommand</argument>
         <argument>.abstract.instanceof.App\Command\ImportCatalogCommand</argument>
+        <argument>.instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\CheckoutController</argument>
+        <argument>.instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\CheckoutController</argument>
+        <argument>.instanceof.App\Controller\CheckoutController.0.App\Controller\CheckoutController</argument>
+        <argument>.abstract.instanceof.App\Controller\CheckoutController</argument>
         <argument>.instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\EmployeeController</argument>
         <argument>.instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\EmployeeController</argument>
         <argument>.instanceof.App\Controller\EmployeeController.0.App\Controller\EmployeeController</argument>
@@ -8824,6 +8869,10 @@
         <argument>.instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\SecurityController</argument>
         <argument>.instanceof.App\Controller\SecurityController.0.App\Controller\SecurityController</argument>
         <argument>.abstract.instanceof.App\Controller\SecurityController</argument>
+        <argument>.instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\StripeWebhookController</argument>
+        <argument>.instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\StripeWebhookController</argument>
+        <argument>.instanceof.App\Controller\StripeWebhookController.0.App\Controller\StripeWebhookController</argument>
+        <argument>.abstract.instanceof.App\Controller\StripeWebhookController</argument>
         <argument>.instanceof.App\Entity\Order.0.App\Entity\Order</argument>
         <argument>.abstract.instanceof.App\Entity\Order</argument>
         <argument>.instanceof.App\Entity\OrderItem.0.App\Entity\OrderItem</argument>
@@ -8832,6 +8881,10 @@
         <argument>.abstract.instanceof.App\Entity\Product</argument>
         <argument>.instanceof.App\Entity\User.0.App\Entity\User</argument>
         <argument>.abstract.instanceof.App\Entity\User</argument>
+        <argument>.instanceof.UnitEnum.0.App\Enum\OrderStatus</argument>
+        <argument>.abstract.instanceof.App\Enum\OrderStatus</argument>
+        <argument>.instanceof.UnitEnum.0.App\Enum\PaymentStatus</argument>
+        <argument>.abstract.instanceof.App\Enum\PaymentStatus</argument>
         <argument>.instanceof.App\EventListener\LoginSuccessListener.0.App\EventListener\LoginSuccessListener</argument>
         <argument>.abstract.instanceof.App\EventListener\LoginSuccessListener</argument>
         <argument>.instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\RegistrationFormType</argument>
@@ -8874,6 +8927,12 @@
         <argument>.service_locator.1vYpZ1B</argument>
         <argument>.service_locator.1vYpZ1B.kernel::registerContainerConfiguration()</argument>
         <argument>.service_locator.1vYpZ1B.kernel::loadRoutes()</argument>
+        <argument>.service_locator.OXGx8Ae</argument>
+        <argument>.service_locator.OXGx8Ae.App\Controller\CheckoutController::index()</argument>
+        <argument>.service_locator.YBwWdhQ</argument>
+        <argument>.service_locator.YBwWdhQ.App\Controller\CheckoutController::place()</argument>
+        <argument>.service_locator.e7F1IKg</argument>
+        <argument>.service_locator.e7F1IKg.App\Controller\CheckoutController::confirmation()</argument>
         <argument>.service_locator.z0A7H.F</argument>
         <argument>.service_locator.z0A7H.F.App\Controller\EmployeeController::dashboard()</argument>
         <argument>.service_locator.s96J188</argument>
@@ -8886,7 +8945,9 @@
         <argument>.service_locator.UeYRGx..App\Controller\RegistrationController::register()</argument>
         <argument>.service_locator.0MQaTBY</argument>
         <argument>.service_locator.0MQaTBY.App\Controller\SecurityController::login()</argument>
-        <argument>.service_locator.F_HeGgP</argument>
+        <argument>.service_locator.gC5zuQM</argument>
+        <argument>.service_locator.gC5zuQM.App\Controller\StripeWebhookController::__invoke()</argument>
+        <argument>.service_locator.XYMcZCx</argument>
         <argument>.service_locator.S9tnIXR</argument>
         <argument>.service_locator.nqEKT7G</argument>
         <argument>.debug.serializer.normalizer.serializer.denormalizer.unwrapping</argument>
@@ -10024,6 +10085,9 @@
         <argument key="ImportCatalogCommand" type="collection">
           <argument>App\Command\ImportCatalogCommand</argument>
         </argument>
+        <argument key="CheckoutController" type="collection">
+          <argument>App\Controller\CheckoutController</argument>
+        </argument>
         <argument key="EmployeeController" type="collection">
           <argument>App\Controller\EmployeeController</argument>
         </argument>
@@ -10039,6 +10103,12 @@
         <argument key="SecurityController" type="collection">
           <argument>App\Controller\SecurityController</argument>
         </argument>
+        <argument key="StripeWebhookController" type="collection">
+          <argument>App\Controller\StripeWebhookController</argument>
+        </argument>
+        <argument key="CheckoutData" type="collection">
+          <argument>App\Dto\CheckoutData</argument>
+        </argument>
         <argument key="Order" type="collection">
           <argument>App\Entity\Order</argument>
         </argument>
@@ -10051,11 +10121,14 @@
         <argument key="User" type="collection">
           <argument>App\Entity\User</argument>
         </argument>
+        <argument key="OrderStatus" type="collection">
+          <argument>App\Enum\OrderStatus</argument>
+        </argument>
+        <argument key="PaymentStatus" type="collection">
+          <argument>App\Enum\PaymentStatus</argument>
+        </argument>
         <argument key="LoginSuccessListener" type="collection">
           <argument>App\EventListener\LoginSuccessListener</argument>
-        </argument>
-        <argument key="OrderStatus" type="collection">
-          <argument>App\Form\OrderStatus</argument>
         </argument>
         <argument key="RegistrationFormType" type="collection">
           <argument>App\Form\RegistrationFormType</argument>
@@ -10065,6 +10138,15 @@
         </argument>
         <argument key="UserRepository" type="collection">
           <argument>App\Repository\UserRepository</argument>
+        </argument>
+        <argument key="CheckoutException" type="collection">
+          <argument>App\Service\CheckoutException</argument>
+        </argument>
+        <argument key="CheckoutService" type="collection">
+          <argument>App\Service\CheckoutService</argument>
+        </argument>
+        <argument key="StripePayments" type="collection">
+          <argument>App\Service\StripePayments</argument>
         </argument>
         <argument key="ControllerResolver" type="collection">
           <argument>controller_resolver</argument>
@@ -13099,6 +13181,10 @@
     <service id=".instanceof.Symfony\Component\Console\Command\Command.0.App\Command\ImportCatalogCommand" class="App\Command\ImportCatalogCommand" autowire="true" abstract="true"/>
     <service id=".instanceof.App\Command\ImportCatalogCommand.0.App\Command\ImportCatalogCommand" class="App\Command\ImportCatalogCommand" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Command\ImportCatalogCommand" class="App\Command\ImportCatalogCommand" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\CheckoutController" class="App\Controller\CheckoutController" autowire="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\CheckoutController" class="App\Controller\CheckoutController" autowire="true" abstract="true"/>
+    <service id=".instanceof.App\Controller\CheckoutController.0.App\Controller\CheckoutController" class="App\Controller\CheckoutController" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Controller\CheckoutController" class="App\Controller\CheckoutController" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\EmployeeController" class="App\Controller\EmployeeController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\EmployeeController" class="App\Controller\EmployeeController" autowire="true" abstract="true"/>
     <service id=".instanceof.App\Controller\EmployeeController.0.App\Controller\EmployeeController" class="App\Controller\EmployeeController" autowire="true" abstract="true"/>
@@ -13119,6 +13205,10 @@
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\SecurityController" class="App\Controller\SecurityController" autowire="true" abstract="true"/>
     <service id=".instanceof.App\Controller\SecurityController.0.App\Controller\SecurityController" class="App\Controller\SecurityController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\SecurityController" class="App\Controller\SecurityController" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\StripeWebhookController" class="App\Controller\StripeWebhookController" autowire="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\StripeWebhookController" class="App\Controller\StripeWebhookController" autowire="true" abstract="true"/>
+    <service id=".instanceof.App\Controller\StripeWebhookController.0.App\Controller\StripeWebhookController" class="App\Controller\StripeWebhookController" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Controller\StripeWebhookController" class="App\Controller\StripeWebhookController" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.App\Entity\Order.0.App\Entity\Order" class="App\Entity\Order" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Entity\Order" class="App\Entity\Order" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.App\Entity\OrderItem.0.App\Entity\OrderItem" class="App\Entity\OrderItem" autowire="true" abstract="true"/>
@@ -13127,6 +13217,10 @@
     <service id=".abstract.instanceof.App\Entity\Product" class="App\Entity\Product" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.App\Entity\User.0.App\Entity\User" class="App\Entity\User" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Entity\User" class="App\Entity\User" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.UnitEnum.0.App\Enum\OrderStatus" class="App\Enum\OrderStatus" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Enum\OrderStatus" class="App\Enum\OrderStatus" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.UnitEnum.0.App\Enum\PaymentStatus" class="App\Enum\PaymentStatus" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Enum\PaymentStatus" class="App\Enum\PaymentStatus" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.App\EventListener\LoginSuccessListener.0.App\EventListener\LoginSuccessListener" class="App\EventListener\LoginSuccessListener" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\EventListener\LoginSuccessListener" class="App\EventListener\LoginSuccessListener" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\RegistrationFormType" class="App\Form\RegistrationFormType" autowire="true" abstract="true"/>
@@ -13669,6 +13763,48 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.1vYpZ1B" method="withContext"/>
     </service>
+    <service id=".service_locator.OXGx8Ae" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="stripe" type="service_closure" id="App\Service\StripePayments"/>
+      </argument>
+    </service>
+    <service id=".service_locator.OXGx8Ae.App\Controller\CheckoutController::index()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\CheckoutController::index()"/>
+      <argument>App\Controller\CheckoutController::index()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.OXGx8Ae" method="withContext"/>
+    </service>
+    <service id=".service_locator.YBwWdhQ" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="validator" type="service_closure" id="debug.validator"/>
+        <argument key="checkout" type="service_closure" id="App\Service\CheckoutService"/>
+        <argument key="stripe" type="service_closure" id="App\Service\StripePayments"/>
+        <argument key="em" type="service_closure" id="doctrine.orm.default_entity_manager"/>
+        <argument key="logger" type="service_closure" id="monolog.logger"/>
+      </argument>
+    </service>
+    <service id=".service_locator.YBwWdhQ.App\Controller\CheckoutController::place()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\CheckoutController::place()"/>
+      <argument>App\Controller\CheckoutController::place()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.YBwWdhQ" method="withContext"/>
+    </service>
+    <service id=".service_locator.e7F1IKg" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="order" type="service_closure" id=".errored..service_locator.e7F1IKg.App\Entity\Order"/>
+        <argument key="stripe" type="service_closure" id="App\Service\StripePayments"/>
+        <argument key="logger" type="service_closure" id="monolog.logger"/>
+      </argument>
+    </service>
+    <service id=".service_locator.e7F1IKg.App\Controller\CheckoutController::confirmation()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\CheckoutController::confirmation()"/>
+      <argument>App\Controller\CheckoutController::confirmation()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.e7F1IKg" method="withContext"/>
+    </service>
     <service id=".service_locator.z0A7H.F" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
@@ -13744,27 +13880,49 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.0MQaTBY" method="withContext"/>
     </service>
-    <service id=".service_locator.F_HeGgP" class="Symfony\Component\DependencyInjection\ServiceLocator">
+    <service id=".service_locator.gC5zuQM" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="stripe" type="service_closure" id="App\Service\StripePayments"/>
+        <argument key="em" type="service_closure" id="doctrine.orm.default_entity_manager"/>
+      </argument>
+    </service>
+    <service id=".service_locator.gC5zuQM.App\Controller\StripeWebhookController::__invoke()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\StripeWebhookController::__invoke()"/>
+      <argument>App\Controller\StripeWebhookController::__invoke()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.gC5zuQM" method="withContext"/>
+    </service>
+    <service id=".service_locator.XYMcZCx" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
         <argument key="kernel::registerContainerConfiguration" type="service_closure" id=".service_locator.1vYpZ1B.kernel::registerContainerConfiguration()"/>
         <argument key="App\Kernel::registerContainerConfiguration" type="service_closure" id=".service_locator.1vYpZ1B.kernel::registerContainerConfiguration()"/>
         <argument key="kernel::loadRoutes" type="service_closure" id=".service_locator.1vYpZ1B.kernel::loadRoutes()"/>
         <argument key="App\Kernel::loadRoutes" type="service_closure" id=".service_locator.1vYpZ1B.kernel::loadRoutes()"/>
+        <argument key="App\Controller\CheckoutController::index" type="service_closure" id=".service_locator.OXGx8Ae.App\Controller\CheckoutController::index()"/>
+        <argument key="App\Controller\CheckoutController::place" type="service_closure" id=".service_locator.YBwWdhQ.App\Controller\CheckoutController::place()"/>
+        <argument key="App\Controller\CheckoutController::confirmation" type="service_closure" id=".service_locator.e7F1IKg.App\Controller\CheckoutController::confirmation()"/>
         <argument key="App\Controller\EmployeeController::dashboard" type="service_closure" id=".service_locator.z0A7H.F.App\Controller\EmployeeController::dashboard()"/>
         <argument key="App\Controller\EmployeeController::advance" type="service_closure" id=".service_locator.s96J188.App\Controller\EmployeeController::advance()"/>
         <argument key="App\Controller\HealthController::health" type="service_closure" id=".service_locator.sWWUFdD.App\Controller\HealthController::health()"/>
         <argument key="App\Controller\HomeController::inventory" type="service_closure" id=".service_locator.dcfjolD.App\Controller\HomeController::inventory()"/>
         <argument key="App\Controller\RegistrationController::register" type="service_closure" id=".service_locator.UeYRGx..App\Controller\RegistrationController::register()"/>
         <argument key="App\Controller\SecurityController::login" type="service_closure" id=".service_locator.0MQaTBY.App\Controller\SecurityController::login()"/>
+        <argument key="App\Controller\StripeWebhookController::__invoke" type="service_closure" id=".service_locator.gC5zuQM.App\Controller\StripeWebhookController::__invoke()"/>
         <argument key="kernel:registerContainerConfiguration" type="service_closure" id=".service_locator.1vYpZ1B.kernel::registerContainerConfiguration()"/>
         <argument key="kernel:loadRoutes" type="service_closure" id=".service_locator.1vYpZ1B.kernel::loadRoutes()"/>
+        <argument key="App\Controller\CheckoutController:index" type="service_closure" id=".service_locator.OXGx8Ae.App\Controller\CheckoutController::index()"/>
+        <argument key="App\Controller\CheckoutController:place" type="service_closure" id=".service_locator.YBwWdhQ.App\Controller\CheckoutController::place()"/>
+        <argument key="App\Controller\CheckoutController:confirmation" type="service_closure" id=".service_locator.e7F1IKg.App\Controller\CheckoutController::confirmation()"/>
         <argument key="App\Controller\EmployeeController:dashboard" type="service_closure" id=".service_locator.z0A7H.F.App\Controller\EmployeeController::dashboard()"/>
         <argument key="App\Controller\EmployeeController:advance" type="service_closure" id=".service_locator.s96J188.App\Controller\EmployeeController::advance()"/>
         <argument key="App\Controller\HealthController:health" type="service_closure" id=".service_locator.sWWUFdD.App\Controller\HealthController::health()"/>
         <argument key="App\Controller\HomeController:inventory" type="service_closure" id=".service_locator.dcfjolD.App\Controller\HomeController::inventory()"/>
         <argument key="App\Controller\RegistrationController:register" type="service_closure" id=".service_locator.UeYRGx..App\Controller\RegistrationController::register()"/>
         <argument key="App\Controller\SecurityController:login" type="service_closure" id=".service_locator.0MQaTBY.App\Controller\SecurityController::login()"/>
+        <argument key="App\Controller\StripeWebhookController:__invoke" type="service_closure" id=".service_locator.gC5zuQM.App\Controller\StripeWebhookController::__invoke()"/>
+        <argument key="App\Controller\StripeWebhookController" type="service_closure" id=".service_locator.gC5zuQM.App\Controller\StripeWebhookController::__invoke()"/>
       </argument>
     </service>
     <service id=".service_locator.S9tnIXR" class="Symfony\Component\DependencyInjection\ServiceLocator">
@@ -14402,6 +14560,12 @@
         <argument key="web_link.http_header_serializer" type="service_closure" id="web_link.http_header_serializer" on-invalid="ignore"/>
       </argument>
     </service>
+    <service id=".service_locator.TJNRSaV.App\Controller\CheckoutController" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\CheckoutController"/>
+      <argument>App\Controller\CheckoutController</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.TJNRSaV" method="withContext"/>
+    </service>
     <service id=".service_locator.TJNRSaV.App\Controller\EmployeeController" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator_context" id="App\Controller\EmployeeController"/>
       <argument>App\Controller\EmployeeController</argument>
@@ -14429,6 +14593,12 @@
     <service id=".service_locator.TJNRSaV.App\Controller\SecurityController" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator_context" id="App\Controller\SecurityController"/>
       <argument>App\Controller\SecurityController</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.TJNRSaV" method="withContext"/>
+    </service>
+    <service id=".service_locator.TJNRSaV.App\Controller\StripeWebhookController" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\StripeWebhookController"/>
+      <argument>App\Controller\StripeWebhookController</argument>
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.TJNRSaV" method="withContext"/>
     </service>
@@ -14638,11 +14808,13 @@
       <call method="allowControllers">
         <argument type="collection">
           <argument>App\Kernel</argument>
+          <argument>App\Controller\CheckoutController</argument>
           <argument>App\Controller\EmployeeController</argument>
           <argument>App\Controller\HealthController</argument>
           <argument>App\Controller\HomeController</argument>
           <argument>App\Controller\RegistrationController</argument>
           <argument>App\Controller\SecurityController</argument>
+          <argument>App\Controller\StripeWebhookController</argument>
           <argument>Doctrine\Bundle\DoctrineBundle\Controller\ProfilerController</argument>
         </argument>
       </call>
@@ -14874,6 +15046,9 @@
     </service>
     <service id=".errored..service_locator.1vYpZ1B.Symfony\Component\Config\Loader\LoaderInterface" class="Symfony\Component\Config\Loader\LoaderInterface">
       <tag name="container.error" message="Cannot autowire service &quot;.service_locator.1vYpZ1B&quot;: it needs an instance of &quot;Symfony\Component\Config\Loader\LoaderInterface&quot; but this type has been excluded from autowiring."/>
+    </service>
+    <service id=".errored..service_locator.e7F1IKg.App\Entity\Order" class="App\Entity\Order">
+      <tag name="container.error" message="Cannot autowire service &quot;.service_locator.e7F1IKg&quot;: it needs an instance of &quot;App\Entity\Order&quot; but this type has been excluded because it's a Doctrine entity."/>
     </service>
     <service id=".errored..service_locator.s96J188.App\Entity\Order" class="App\Entity\Order">
       <tag name="container.error" message="Cannot autowire service &quot;.service_locator.s96J188&quot;: it needs an instance of &quot;App\Entity\Order&quot; but this type has been excluded because it's a Doctrine entity."/>
@@ -15873,7 +16048,7 @@
       <argument>Dr4Kqr66BG</argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/pools/system</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/pools/system</argument>
       <argument type="service" id="monolog.logger.cache" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
@@ -15890,7 +16065,7 @@
       <argument>AHhK+HGJ9+</argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/pools/system</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/pools/system</argument>
       <argument type="service" id="monolog.logger.cache" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
@@ -15898,7 +16073,7 @@
       <argument>TMqS9fxPxU</argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/pools/system</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/pools/system</argument>
       <argument type="service" id="monolog.logger.cache" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
@@ -15906,7 +16081,7 @@
       <argument>Xl1WMAGKMv</argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/pools/system</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/pools/system</argument>
       <argument type="service" id="monolog.logger.cache" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
@@ -15914,7 +16089,7 @@
       <argument>QbKx+6elAQ</argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/pools/system</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/pools/system</argument>
       <argument type="service" id="monolog.logger.cache" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
@@ -15922,7 +16097,7 @@
       <argument>lA9UnD93xX</argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/pools/system</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/pools/system</argument>
       <argument type="service" id="monolog.logger.cache" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
@@ -15948,7 +16123,7 @@
       <argument>1JcUQxrrES</argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/pools/system</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/pools/system</argument>
       <argument type="service" id="monolog.logger.cache" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
@@ -15958,7 +16133,7 @@
       <argument>GESxmnh24T</argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/pools/system</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/pools/system</argument>
       <argument type="service" id="monolog.logger.cache" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
@@ -15966,7 +16141,7 @@
       <argument>BUcc4niHER</argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/pools/system</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/pools/system</argument>
       <argument type="service" id="monolog.logger.cache" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
@@ -15974,7 +16149,7 @@
       <argument>eKzvBlfBwc</argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/pools/system</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/pools/system</argument>
       <argument type="service" id="monolog.logger.cache" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
@@ -15982,7 +16157,7 @@
       <argument>2CnIuAbhCy</argument>
       <argument>0</argument>
       <argument>%container.build_id%</argument>
-      <argument>C:/Users/madee/cmps2940-midterm-1/var/cache/dev/pools/system</argument>
+      <argument>C:\Users\madee\cmps2940-midterm-1\var\cache\dev/pools/system</argument>
       <argument type="service" id="monolog.logger.cache" on-invalid="ignore"/>
       <factory class="Symfony\Component\Cache\Adapter\AbstractAdapter" method="createSystemCache"/>
     </service>
@@ -16148,7 +16323,7 @@
     <service id="Psr\Log\LoggerInterface" alias="monolog.logger"/>
     <service id="container.env_var_processors_locator" alias=".service_locator.ryAvHi4" public="true"/>
     <service id="twig.loader.filesystem" alias="twig.loader.native_filesystem"/>
-    <service id="argument_resolver.controller_locator" alias=".service_locator.F_HeGgP"/>
+    <service id="argument_resolver.controller_locator" alias=".service_locator.XYMcZCx"/>
     <service id="doctrine.id_generator_locator" alias=".service_locator.W55Po6X"/>
     <service id="twig.loader" alias="twig.loader.native_filesystem"/>
     <service id=".Psr\Log\LoggerInterface $request" alias="monolog.logger.request"/>
@@ -16206,12 +16381,16 @@
     <service id=".signing.messenger.default_serializer.inner" alias="messenger.transport.native_php_serializer"/>
     <service id="doctrine.orm.default_metadata_driver" alias=".doctrine.orm.default_metadata_driver"/>
     <service id=".service_locator.c0wzfI4" alias=".service_locator.1vYpZ1B"/>
+    <service id=".service_locator.kD6YqEk" alias=".service_locator.OXGx8Ae"/>
+    <service id=".service_locator.sKk97f7" alias=".service_locator.YBwWdhQ"/>
+    <service id=".service_locator.QWRK9Ud" alias=".service_locator.e7F1IKg"/>
     <service id=".service_locator.0ekWYPZ" alias=".service_locator.z0A7H.F"/>
     <service id=".service_locator.Z8nlAPI" alias=".service_locator.s96J188"/>
     <service id=".service_locator.xer2AWF" alias=".service_locator.sWWUFdD"/>
     <service id=".service_locator.8yvv3rH" alias=".service_locator.dcfjolD"/>
     <service id=".service_locator.IqS3OVu" alias=".service_locator.UeYRGx."/>
     <service id=".service_locator.uBwBrvQ" alias=".service_locator.0MQaTBY"/>
+    <service id=".service_locator.ch_leNw" alias=".service_locator.gC5zuQM"/>
     <service id=".service_locator.D6tJ4Px" alias=".service_locator.TJNRSaV"/>
   </services>
 </container>
