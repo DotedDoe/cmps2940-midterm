@@ -92,3 +92,15 @@ d95095,127.0.0.1,GET,http://127.0.0.1:8000/create,1796157255,,200,request
 16df50,127.0.0.1,GET,http://127.0.0.1:8000/cart,1796157260,,200,request
 1ee6a4,127.0.0.1,GET,http://127.0.0.1:8000/login,1796157262,,200,request
 f7d0a1,127.0.0.1,GET,http://127.0.0.1:8000/,1796157264,,200,request
+348e9a,127.0.0.1,GET,http://127.0.0.1:8000/,1796314038,,200,request
+658a01,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796314069,,200,request
+df81c9,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796314092,,200,request
+fe7eee,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796314258,,200,request
+220fdc,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796314260,b59461,404,request
+b59461,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796314260,,404,request
+2c9404,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796314319,,200,request
+2a385c,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796314320,2b92c0,404,request
+2b92c0,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796314320,,404,request
+2ebd56,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796314331,,200,request
+ff0e34,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796314332,283f93,404,request
+283f93,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796314332,,404,request
