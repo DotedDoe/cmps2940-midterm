@@ -19,6 +19,13 @@ class EmployeeController extends AbstractController
     {
         $orders = $em->getRepository(Order::class)->findBy([], ['createdAt' => 'DESC']);
 
+        // Only show orders that are real: paid, or demo orders (Stripe off).
+        // Orders still waiting for payment, or abandoned, stay hidden from the kitchen.
+        $orders = array_values(array_filter(
+            $orders,
+            static fn (Order $order): bool => $order->getPaymentStatus()->isPlaced()
+        ));
+
         return $this->render('employee/dashboard.html.twig', ['orders' => $orders]);
     }
 
@@ -27,6 +34,12 @@ class EmployeeController extends AbstractController
     {
         if (!$this->isCsrfTokenValid('advance' . $order->getId(), $request->request->getString('_token'))) {
             throw $this->createAccessDeniedException('Invalid CSRF token.');
+        }
+
+        if (!$order->getPaymentStatus()->isPlaced()) {
+            $this->addFlash('error', sprintf('Order #%d hasn\'t been paid yet.', $order->getId()));
+
+            return $this->redirectToRoute('employee_dashboard');
         }
 
         $next = $order->getStatus()->next();
