@@ -54,11 +54,30 @@ class HomeController extends AbstractController
         return $this->render('cart/index.html.twig');
     }
 
-    #[Route('/create', name: 'create')]
-    public function create(): Response
-    {
-        return $this->render('create/index.html.twig');
-    }
+#[Route('/create', name: 'create')]
+public function create(ProductRepository $productRepository): Response
+{
+    $products = array_map(
+        static function (Product $product): array {
+            return [
+                'id' => $product->getSlug(),
+                'name' => $product->getName(),
+                'price' => $product->getPrice(),
+                'category' => $product->getCategory(),
+                'image' => $product->getImage(),
+                'description' => $product->getDescription(),
+                'nutrition' => $product->getNutrition(),
+                'customizable' => $product->getCustomizable(),
+            ];
+        },
+        $productRepository->findAll()
+    );
+
+    return $this->render('create/index.html.twig', [
+        'products' => $products,
+    ]);
+}
+
 
     // The 'checkout' route now lives in CheckoutController.
 }

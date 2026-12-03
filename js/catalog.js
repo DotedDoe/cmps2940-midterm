@@ -17,7 +17,7 @@ const badge = product.customizable
 : '';
 
   const actionButton = product.customizable
-    ? `<a class="card-action customize-btn" href="create.html?product=${encodeURIComponent(product.id)}">Customize</a>`
+    ? `<a class="card-action customize-btn" href="create?product=${encodeURIComponent(product.id)}">Customize</a>`
     : `<button type="button" class="card-action add-btn" data-product-id="${product.id}">Add to Cart</button>`;
 
   // Wrapped the HTML block in backticks
@@ -140,7 +140,7 @@ function renderModalAction(product) {
 
   if (product.customizable) {
     actionContainer.innerHTML =
-      `<a class="card-action customize-btn" href="create.html?product=${product.id}">Customize</a>`;
+      `<a class="card-action customize-btn" href="create?product=${product.id}">Customize</a>`;
     return;
   }
 
