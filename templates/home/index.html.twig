@@ -8,121 +8,46 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
+  
   <style>
-    .hero-banner {
-      position: relative;
-      width: 100%;
-      max-height: 400px;
-      overflow: hidden;
-    }
+  .hero-banner {
+  width: 100%;
+  max-height: 400px;
+  overflow: hidden;
+}
 
-    .hero-banner img {
-      width: 100%;
-      height: auto;
-      object-fit: cover;
-    }
+.hero-banner img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
 
-    .hero-banner .banner-logo {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 200px;
-      height: auto;
-    }
-
-    :root {
-      --bg: #fff8ef;
-      --text: #4a2f1d;
-      --card-bg: linear-gradient(135deg, #f8e7cc, #e8c28f);
-      --img-bg: rgba(255, 255, 255, 0.5);
-      --card-text: #4a2f1d;
-      --card-shadow: rgba(0, 0, 0, 0.15);
-    }
-
-    body.dark,
-    body.dark-mode,
-    body.dark-theme,
-    [data-theme="dark"] {
-      --bg: #1f1b18;
-      --text: #d3e9dc;
-      --card-bg: linear-gradient(135deg, #3a3029, #2b2b2b);
-      --img-bg: rgba(255, 255, 255, 0.08);
-      --card-text: #f3e9dc;
-      --card-shadow: rgba(0, 0, 0, 0.5);
-    }
     
-    body {
-      background: var(--bg);
-      color: var(--text);
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
     .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      display: flex;
+      flex-wrap: wrap;
       gap: 20px;
       margin-top: 20px;
-      padding: 0 24px;
-      align-items: start;
     }
 
     .image-counter-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 10px;
-      background: var(--card-bg);
-      color: var(--card-text);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 2px 8px var(--card-shadow);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .image-counter-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 16px var(--card-shadow);
+      position: relative;      /*positioning reference for the overlay*/
+      display: inline-block;
+      width: 300px;
     }
 
     .image-counter-card img {
       display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 4 / 3;
+      width: 300px;
+      height: 200px;
       object-fit: cover;
       border-radius: 8px;
-      background: var(--img-bg);
-    }
-
-    .item-info {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 12px;
-    }
-
-    .item-name {
-      margin: 0;
-      font-family: 'Fraunces', serif;
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--card-text);
-    }
-
-    .item-price {
-      margin: 0;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
-      opacity: 0.8;
-      color: var(--card-text);
     }
 
     .counter-overlay {
-      position: absolute;
-      top: 20px;
-      right: 20px;
+      position: absolute;      /*sits on top of the image*/
+      top: 10px;
+      right: 10px;
       background: rgba(0, 0, 0, 0.65);
       color: #fff;
       padding: 6px 10px;
@@ -150,12 +75,13 @@
       background: rgba(255, 255, 255, 0.4);
     }
 
-    .add-to-cart {
+    .add-to-cart button {
       display: block;
       width: 100%;
+      margin-top: 8px;
       padding: 10px;
       border: none;
-      border-radius: 8px;
+      border-radius:8px;
       background: #c8763a;
       color: #fff;
       font-family: 'Inter', sans-serif;
@@ -164,133 +90,100 @@
     }
 
     .add-to-cart:hover {
-      background: #a85f2b;
+      background: a85f2b;
     }
 
-    .page-layout {
-      display: flex;
-      align-items: flex-start;
-      gap: 20px;
-    }
-
-    .page-layout main {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .side-banner {
-      position: sticky;
-      top: 20px;
-      left: 0;
-      width: 180px;
-      height: 100vh;
-      padding: 20px 10px;
-      box-sizing: border-box;
-      z-index: 10;
-    }
-
-    .coming-soon-frame {
+    .container {
       position: relative;
-      height: 100%;
-      box-sizing: border-box;
-      border: 3px dashed #c8763a;
-      border-radius: 14px;
-      padding: 20px 10px 10px;
+      text-align: center;
+      color: rgb(255, 0, 0);
     }
 
-    .page-layout .side-banner img{
+    .bottom-left {
+      position: absolute;
+      bottom: 8px;
+      left: 16px;
+      color: rgb(255, 255, 255)
+    }
+
+    .bottom-right {
+      position: absolute;
+      bottom: 8px;
+      right: 16px;
+    }
+
+    .hero-banner {
+      position: relative;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      border-radius: 8px;
-    }
+      max-height: 400px;
+      overflow: hidden;
+}
 
-    body {
-      padding-left: 0px;
-    }
+.hero-banner img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
 
-    @media (min-width: 1400px) {
-      .card-grid {
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 28px;
-      }
-
-      .image-counter-card img {
-        aspect-ratio: 3 / 2;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .card-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-        padding: 0 12px;
-      }
-
-      .image-counter-card {
-        padding: 6px;
-      }
-
-      .image-counter-card img {
-        aspect-ratio: 1 / 1;
-      }
-
-      .counter-overlay {
-        top: 12px;
-        right: 12px;
-      }
-
-      .hero-banner .banner-logo {
-        width: 120px;
-      }
-
-      .hero h1,
-      .hero p,
-      .highlights h2,
-      .main-nav a,
-      .site-footer {
-        color: var(--text);
-      }
-
-      .side-banner {display: none;}
-      body { padding-left: 0; }
-    }
+.hero-banner .banner-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);  /* centers it on the banner */
+  width: 200px;                      /* adjust to taste */
+  height: auto;
+}
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="nav-inner">
-      <nav class="main-nav">
-        <a href="/" class="active" aria-current="page">Home</a>
-        <a href="/inventory">Inventory</a>
-        <a href="cart.html">Cart <span id="cart-count" class="cart-count">0</span></a>
-        <a href="login.html">Login</a>
-        <a href="create.html">Create Your Own</a>
-        <a href="about-us.html">About Us!</a>
-      </nav>
-    </div>
-  </header>
 
-  <div class="hero-banner">
-    <img src="images-for-website/cookieforbackgroundmeow.avif" alt="mister white yo" />
-    <img src="images-for-website/cookie-time-cookie-logo.png" alt="IM DA DWIFTA" class="banner-logo" />
-  </div>
-
+  {% include '_header.html.twig' with { active: 'home' } %}
+  
+<div class="hero-banner">
+  <img src="images-for-website/cookieforbackgroundmeow.avif" alt="mister white yo" />
+  <img src="images-for-website/cookie-time-cookie-logo.png" alt="IM DA DWIFTA" class="banner-logo" />
+</div>
   <div id="modeToggle">
     <button id="themeToggle">Dark Mode</button>
   </div>
 
-  <audio id="bg" src="audio/bakery.mp3" loop preload="auto"></audio>
-  <button id="mute-btn" type="button" aria-label="Mute music">🔊</button>
-
-  <div class="page-layout">
-    <aside class="side-banner">
-      <span class="coming-soon-label">Coming Soon! Gingerbrutes!</span>
-      <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthatovenfeelin.com%2Fwp-content%2Fuploads%2F2025%2F12%2FGingerbread-Cookies-1.png&f=1&nofb=1&ipt=6842fe3bec8d4e0f3be1898acf1b6ca8b54a43d4dab8363f210099c1ec76c753&ipo=images" alt="HO HO HO!">
-    </aside>
-
   <main>
+    {% include '_flash.html.twig' %}
+
+    <section class="announcements">
+    </section>
+
+<audio id="bg" src="audio/bakery.mp3" loop preload="auto"></audio>
+<button id="mute-btn" type="button" aria-label="Mute music">🔊</button>
+
+<script>
+  const bg = document.getElementById('bg');
+  bg.volume = 0.4; // optional: background music shouldn't be loud
+
+  const events = ['pointerdown', 'click', 'keydown', 'touchend'];
+
+  function start() {
+    bg.play()
+      .then(() => {
+        // Only stop listening once playback actually started
+        events.forEach(e => document.removeEventListener(e, start));
+      })
+      .catch(err => {
+        // Blocked or failed: keep the listeners so the next tap/click retries
+        console.warn('Audio could not start yet:', err);
+      });
+  }
+  const muteBtn = document.getElementById('mute-btn');
+
+muteBtn.addEventListener('click', (e) => {
+  e.stopPropagation(); // don't let this click also trigger start()
+  bg.muted = !bg.muted;
+  muteBtn.textContent = bg.muted ? '🔇' : '🔊';
+  muteBtn.setAttribute('aria-label', bg.muted ? 'Unmute music' : 'Mute music');
+});
+
+  events.forEach(e => document.addEventListener(e, start));
+</script>
     <section class="highlights">
       <h2>Featured Items</h2>
 
@@ -298,244 +191,69 @@
 
         <div class="image-counter-card" data-id="choco-mountain" data-name="Choco Mountain" data-price="3.50">
           <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fbakewithshivesh.com%2Fwp-content%2Fuploads%2F2020%2F05%2F151F814A-2749-4978-BA53-3AD2A962C933-scaled.jpg&f=1&nofb=1&ipt=fd4bddd16a29d46bfd11e9d93fb13b002a94f1f3ac3905ec48e6e902d98a0e93" alt="WE NEED TO COOK!">
+          <div class="bottom-left">Choco Mountain</div>
           <div class="counter-overlay">
             <button onclick="dec('count1')">−</button>
             <span id="count1">0</span>
             <button onclick="inc('count1')">+</button>
           </div>
-          <div class="item-info">
-            <h3 class="item-name">Choco Mountain</h3>
-            <p class="item-price">$3.50</p>
-            <button class="add-to-cart" onclick="addFeaturedToCart(this, 'count1')">Add to Cart</button>
-          </div>
-          <div>
-            <details class ="nutrition">
-              <summary>Nutrition Facts</summary>
-              <table>
-                 <tr><th>Calories</th><td>280</td></tr>
-      <tr><th>Total Fat</th><td>14 g</td></tr>
-      <tr><th>Sodium</th><td>160 mg</td></tr>
-      <tr><th>Total Carbs</th><td>36 g</td></tr>
-      <tr><th>Sugars</th><td>22 g</td></tr>
-      <tr><th>Protein</th><td>3 g</td></tr>
-              </table>
-              <p class="allergens">Contains: wheat, milk, eggs, soy</p>
-            </details>
-          </div>
+          <button class="bottom-right" class="add-to-cart" onclick="addFeaturedToCart(this, 'count1')">Add to Cart</button>
         </div>
 
         <div class="image-counter-card" data-id="sweet-sweet-canyon" data-name="Sweet Sweet Canyon" data-price="2.50">
           <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fbellyfull.net%2Fwp-content%2Fuploads%2F2025%2F02%2FSugar-Cookies-hero-1.jpg&f=1&nofb=1&ipt=d2836a14c2e40496aa96858c00c7fbcf72ac28a968b205a3f971c42e61227203" alt="R.I.P Dolly Parton">
+          <div class="bottom-left">Sweet Sweet Canyon</div>
           <div class="counter-overlay">
             <button onclick="dec('count2')">−</button>
             <span id="count2">0</span>
             <button onclick="inc('count2')">+</button>
           </div>
-          <div class="item-info">
-            <h3 class="item-name">Sweet Sweet Canyon</h3>
-            <p class="item-price">$2.50</p>
-            <button class="add-to-cart" onclick="addFeaturedToCart(this, 'count2')">Add to Cart</button>
-          </div>
-          <div>
-            <details class ="nutrition">
-              <summary>Nutrition Facts</summary>
-              <table>
-                 <tr><th>Calories</th><td>300</td></tr>
-      <tr><th>Total Fat</th><td>15 g</td></tr>
-      <tr><th>Sodium</th><td>180 mg</td></tr>
-      <tr><th>Total Carbs</th><td>40 g</td></tr>
-      <tr><th>Sugars</th><td>25 g</td></tr>
-      <tr><th>Protein</th><td>4 g</td></tr>
-              </table>
-              <p class="allergens">Contains: wheat, milk, eggs, soy</p>
-            </details>
-          </div>
+          <button class="bottom-right" class="add-to-cart" onclick="addFeaturedToCart(this, 'count2')">Add to Cart</button>
         </div>
 
-        <div class="image-counter-card" data-id="pumpkin-pinball" data-name="Pumpkin Pinball" data-price="3.00">
+         <div class="image-counter-card" data-id="pumpkin-pinball" data-name="Pumpkin Pinball" data-price="3.00">
           <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwearerecipes.com%2Fwp-content%2Fuploads%2F2025%2F09%2Fpumpkin-cookies-1.webp&f=1&nofb=1&ipt=070717642ada13dddce7c3ff9a2d9923171204860fa6c36f31017b31d5135ce7&ipo=images" alt="MR WHITE! IM TIRED YO!">
+          <div class="bottom-left">Pumpkin Pinball</div>
           <div class="counter-overlay">
             <button onclick="dec('count3')">−</button>
             <span id="count3">0</span>
             <button onclick="inc('count3')">+</button>
           </div>
-          <div class="item-info">
-            <h3 class="item-name">Pumpkin Pinball</h3>
-            <p class="item-price">$3.00</p>
-            <button class="add-to-cart" onclick="addFeaturedToCart(this, 'count3')">Add to Cart</button>
-          </div>
-          <div>
-            <details class ="nutrition">
-              <summary>Nutrition Facts</summary>
-              <table>
-                 <tr><th>Calories</th><td>300</td></tr>
-      <tr><th>Total Fat</th><td>15 g</td></tr>
-      <tr><th>Sodium</th><td>180 mg</td></tr>
-      <tr><th>Total Carbs</th><td>40 g</td></tr>
-      <tr><th>Sugars</th><td>25 g</td></tr>
-      <tr><th>Protein</th><td>4 g</td></tr>
-              </table>
-              <p class="allergens">Contains: wheat, milk, eggs, soy</p>
-            </details>
-          </div>
+          <button class="bottom-right" class="add-to-cart" onclick="addFeaturedToCart(this, 'count3')">Add to Cart</button>
         </div>
 
         <div class="image-counter-card" data-id="rainbow-road" data-name="Rainbow Road" data-price="4.00">
           <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fbeyondfrosting.com%2Fwp-content%2Fuploads%2F2022%2F04%2FRainbow-Sugar-Cookies-2161-2.jpg&f=1&nofb=1&ipt=28845a5526de4068839f43a929cc79b67406a5a163af564b334df754d46a5c59&ipo=images" alt="Mrrr Chrima">
+          <div class="bottom-left">Rainbow Road</div>
           <div class="counter-overlay">
             <button onclick="dec('count4')">−</button>
             <span id="count4">0</span>
             <button onclick="inc('count4')">+</button>
           </div>
-          <div class="item-info">
-            <h3 class="item-name">Rainbow Road</h3>
-            <p class="item-price">$4.00</p>
-            <button class="add-to-cart" onclick="addFeaturedToCart(this, 'count4')">Add to Cart</button>
-          </div>
-          <div>
-            <details class ="nutrition">
-              <summary>Nutrition Facts</summary>
-              <table>
-                 <tr><th>Calories</th><td>300</td></tr>
-      <tr><th>Total Fat</th><td>15 g</td></tr>
-      <tr><th>Sodium</th><td>180 mg</td></tr>
-      <tr><th>Total Carbs</th><td>40 g</td></tr>
-      <tr><th>Sugars</th><td>25 g</td></tr>
-      <tr><th>Protein</th><td>4 g</td></tr>
-              </table>
-              <p class="allergens">Contains: wheat, milk, eggs, soy</p>
-            </details>
-          </div>
+          <button class="bottom-right" class="add-to-cart" onclick="addFeaturedToCart(this, 'count4')">Add to Cart</button>
         </div>
 
         <div class="image-counter-card" data-id="macaroon-beach" data-name="Macaroon Beach" data-price="3.75">
           <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.jordanwinery.com%2Fwp-content%2Fuploads%2F2020%2F04%2FFrench-Macaron-Cookie-Recipe-WebHero-6435.jpg&f=1&nofb=1&ipt=b63971ffca0730e5af8b8000919f0029a95e78b5e184ca28e1ac2f65ea1b9198&ipo=images" alt="Yur mum">
+          <div class="bottom-left">Macaroon Beach</div>
           <div class="counter-overlay">
             <button onclick="dec('count5')">−</button>
             <span id="count5">0</span>
             <button onclick="inc('count5')">+</button>
           </div>
-          <div class="item-info">
-            <h3 class="item-name">Macaroon Beach</h3>
-            <p class="item-price">$3.75</p>
-            <button class="add-to-cart" onclick="addFeaturedToCart(this, 'count5')">Add to Cart</button>
-          </div>
-          <div>
-            <details class ="nutrition">
-              <summary>Nutrition Facts</summary>
-              <table>
-                 <tr><th>Calories</th><td>300</td></tr>
-      <tr><th>Total Fat</th><td>15 g</td></tr>
-      <tr><th>Sodium</th><td>180 mg</td></tr>
-      <tr><th>Total Carbs</th><td>40 g</td></tr>
-      <tr><th>Sugars</th><td>25 g</td></tr>
-      <tr><th>Protein</th><td>4 g</td></tr>
-              </table>
-              <p class="allergens">Contains: wheat, milk, eggs, soy</p>
-            </details>
-          </div>
+          <button class="bottom-right" class="add-to-cart" onclick="addFeaturedToCart(this, 'count5')">Add to Cart</button>
         </div>
 
-         <div class="image-counter-card" data-id="snickerdoodle-meadows" data-name="Snickerdoodle Meadows" data-price="3.75">
-          <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.loveandlemons.com%2Fwp-content%2Fuploads%2F2022%2F11%2Fsnickerdoodle-recipe.jpg&f=1&nofb=1&ipt=16ebb86803f921713a5110f8cc23fc8c3df2434d85f38143fe5f34ff80eec0f3&ipo=images" alt="GOTTA GO FAST">
-          <div class="counter-overlay">
-            <button onclick="dec('count6')">-</button>
-            <span id="count6">0</span>
-            <button onclick="inc('count6')">+</button>
-          </div>
-          <div class="item-info">
-            <h3 class="item-name">Snickerdoodle Meadows</h3>
-            <p class="item-price">$3.75</p>
-            <button class="add-to-cart" onclick="addFeaturedToCart(this, 'count7')">Add to Cart</button>
-          </div>
-          <div>
-            <details class ="nutrition">
-              <summary>Nutrition Facts</summary>
-              <table>
-                 <tr><th>Calories</th><td>300</td></tr>
-      <tr><th>Total Fat</th><td>15 g</td></tr>
-      <tr><th>Sodium</th><td>180 mg</td></tr>
-      <tr><th>Total Carbs</th><td>40 g</td></tr>
-      <tr><th>Sugars</th><td>25 g</td></tr>
-      <tr><th>Protein</th><td>4 g</td></tr>
-              </table>
-              <p class="allergens">Contains: wheat, milk, eggs, soy</p>
-            </details>
-          </div>
-        </div>
-
-         <div class="image-counter-card" data-id="sherbet-land" data-name="Sherbet Land" data-price="4">
-          <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.recipesbybrenda.com%2Fwp-content%2Fuploads%2F2026%2F04%2Fpndsm2syfee2942gjwso.webp&f=1&nofb=1&ipt=2d18e91ca945f32770d4162d054e2489013df5ea586d5ba821e5e4c16394da3e&ipo=images" alt="I DRINK AND DRIVE">
-          <div class="counter-overlay">
-            <button onclick="dec('count7')">-</button>
-            <span id="count7">0</span>
-            <button onclick="inc('count7')">+</button>
-          </div>
-          <div class="item-info">
-            <h3 class="item-name">Sherbet Land</h3>
-            <p class="item-price">$4</p>
-            <button class="add-to-cart" onclick="addFeaturedToCart(this, 'count7')">Add to Cart</button>
-          </div>
-          <div>
-            <details class ="nutrition">
-              <summary>Nutrition Facts</summary>
-              <table>
-                 <tr><th>Calories</th><td>300</td></tr>
-      <tr><th>Total Fat</th><td>15 g</td></tr>
-      <tr><th>Sodium</th><td>180 mg</td></tr>
-      <tr><th>Total Carbs</th><td>40 g</td></tr>
-      <tr><th>Sugars</th><td>25 g</td></tr>
-      <tr><th>Protein</th><td>4 g</td></tr>
-              </table>
-              <p class="allergens">Contains: wheat, milk, eggs, soy</p>
-            </details>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <p>&copy; 2026 Cookie Time Cookie</p>
-    <p>Open Monday-Friday 10-8</p>
-    <p>Trust us with your sugary needs!</p>
   </footer>
 
   <script src="js/app.js"></script>
   <script src="js/cart.js"></script>
-
-  <!-- Background music -->
-  <script>
-    const bg = document.getElementById('bg');
-    const muteBtn = document.getElementById('mute-btn');
-    bg.volume = 0.4;
-
-    const events = ['pointerdown', 'click', 'keydown', 'touchend'];
-
-    function start() {
-      bg.play()
-        .then(() => {
-          // Only stop listening once playback actually started
-          events.forEach(e => document.removeEventListener(e, start));
-        })
-        .catch(err => {
-          // Blocked or failed: keep the listeners so the next tap/click retries
-          console.warn('Audio could not start yet:', err);
-        });
-    }
-  
-    muteBtn.addEventListener('click', (e) => {
-      e.stopPropagation(); // don't let this click also trigger start()
-      bg.muted = !bg.muted;
-      muteBtn.textContent = bg.muted ? '🔇' : '🔊';
-      muteBtn.setAttribute('aria-label', bg.muted ? 'Unmute music' : 'Mute music');
-    });
-
-    events.forEach(e => document.addEventListener(e, start));
-  </script>
-
-  <!-- Featured item counters + add to cart -->
   <script>
     const counts = {};
 
