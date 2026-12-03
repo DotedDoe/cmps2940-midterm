@@ -2,6 +2,8 @@
 
 namespace App\Enum;
 
+// Moved from src/Form/OrderStatus.php. The namespace is App\Enum, so PSR-4
+// autoloading expects the file at src/Enum/OrderStatus.php.
 enum OrderStatus: string
 {
     case Pending = 'pending';

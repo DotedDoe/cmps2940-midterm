@@ -1,0 +1,102 @@
+/* Extra styles for the new checkout pieces.
+   Uses the same variables as styles.css (--color-berry, --color-line, ...). */
+
+/* Inline form errors */
+.form-error,
+.field-error {
+    color: var(--color-berry);
+    font-size: 0.875rem;
+    margin: 0.35rem 0 0;
+}
+
+.form-error {
+    border: 1px solid var(--color-berry);
+    border-radius: var(--radius);
+    background: rgb(166 52 70 / 0.08);
+    padding: 0.75rem 1rem;
+    margin: 0 0 1.25rem;
+    font-size: 0.95rem;
+}
+
+.form-field input[aria-invalid="true"] {
+    border-color: var(--color-berry);
+}
+
+.state-input {
+    text-transform: uppercase;
+}
+
+/* Disabled submit button while an order is being placed */
+.checkout-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.summary-note {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* Confirmation page */
+.confirmation-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0;
+}
+
+.confirmation-table th,
+.confirmation-table td {
+    text-align: left;
+    padding: 0.6rem 0.5rem;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.confirmation-table small {
+    display: block;
+    opacity: 0.75;
+}
+
+.confirmation-table tfoot th,
+.confirmation-table tfoot td {
+    border-bottom: none;
+}
+
+.confirmation-table td:nth-child(n + 2),
+.confirmation-table tfoot td {
+    white-space: nowrap;
+}
+
+.order-confirmation address {
+    font-style: normal;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+.order-confirmation h1:focus {
+    outline: none;
+}
+
+/* Text for screen readers only */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Dark mode: the existing dark theme sets text colors on these cards */
+html[data-theme="dark"] .form-error,
+html[data-theme="dark"] .field-error {
+    color: #ff9aa8;
+}
+
+html[data-theme="dark"] .confirmation-table th,
+html[data-theme="dark"] .confirmation-table td,
+html[data-theme="dark"] .order-confirmation address {
+    color: inherit;
+}
