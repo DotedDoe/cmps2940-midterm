@@ -520,7 +520,7 @@
     </service>
     <service id="argument_resolver.service" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver">
       <tag name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver" priority="-50">controller.argument_value_resolver</tag>
-      <argument type="service" id=".service_locator.XYMcZCx"/>
+      <argument type="service" id=".service_locator.MMFLeRI"/>
     </service>
     <service id="argument_resolver.default" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver">
       <tag name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver" priority="-100">controller.argument_value_resolver</tag>
@@ -3728,7 +3728,7 @@
     </service>
     <service id="argument_resolver.not_tagged_controller" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\NotTaggedControllerValueResolver">
       <tag name="controller.argument_value_resolver" priority="-200"/>
-      <argument type="service" id=".service_locator.XYMcZCx"/>
+      <argument type="service" id=".service_locator.MMFLeRI"/>
     </service>
     <service id="debug.log_processor" class="Symfony\Bridge\Monolog\Processor\DebugProcessor">
       <tag name="kernel.reset" method="reset"/>
@@ -8941,13 +8941,14 @@
         <argument>.service_locator.sWWUFdD.App\Controller\HealthController::health()</argument>
         <argument>.service_locator.dcfjolD</argument>
         <argument>.service_locator.dcfjolD.App\Controller\HomeController::inventory()</argument>
+        <argument>.service_locator.dcfjolD.App\Controller\HomeController::create()</argument>
         <argument>.service_locator.UeYRGx.</argument>
         <argument>.service_locator.UeYRGx..App\Controller\RegistrationController::register()</argument>
         <argument>.service_locator.0MQaTBY</argument>
         <argument>.service_locator.0MQaTBY.App\Controller\SecurityController::login()</argument>
         <argument>.service_locator.gC5zuQM</argument>
         <argument>.service_locator.gC5zuQM.App\Controller\StripeWebhookController::__invoke()</argument>
-        <argument>.service_locator.XYMcZCx</argument>
+        <argument>.service_locator.MMFLeRI</argument>
         <argument>.service_locator.S9tnIXR</argument>
         <argument>.service_locator.nqEKT7G</argument>
         <argument>.debug.serializer.normalizer.serializer.denormalizer.unwrapping</argument>
@@ -13854,6 +13855,12 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.dcfjolD" method="withContext"/>
     </service>
+    <service id=".service_locator.dcfjolD.App\Controller\HomeController::create()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\HomeController::create()"/>
+      <argument>App\Controller\HomeController::create()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.dcfjolD" method="withContext"/>
+    </service>
     <service id=".service_locator.UeYRGx." class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
@@ -13893,7 +13900,7 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.gC5zuQM" method="withContext"/>
     </service>
-    <service id=".service_locator.XYMcZCx" class="Symfony\Component\DependencyInjection\ServiceLocator">
+    <service id=".service_locator.MMFLeRI" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
         <argument key="kernel::registerContainerConfiguration" type="service_closure" id=".service_locator.1vYpZ1B.kernel::registerContainerConfiguration()"/>
@@ -13907,6 +13914,7 @@
         <argument key="App\Controller\EmployeeController::advance" type="service_closure" id=".service_locator.s96J188.App\Controller\EmployeeController::advance()"/>
         <argument key="App\Controller\HealthController::health" type="service_closure" id=".service_locator.sWWUFdD.App\Controller\HealthController::health()"/>
         <argument key="App\Controller\HomeController::inventory" type="service_closure" id=".service_locator.dcfjolD.App\Controller\HomeController::inventory()"/>
+        <argument key="App\Controller\HomeController::create" type="service_closure" id=".service_locator.dcfjolD.App\Controller\HomeController::create()"/>
         <argument key="App\Controller\RegistrationController::register" type="service_closure" id=".service_locator.UeYRGx..App\Controller\RegistrationController::register()"/>
         <argument key="App\Controller\SecurityController::login" type="service_closure" id=".service_locator.0MQaTBY.App\Controller\SecurityController::login()"/>
         <argument key="App\Controller\StripeWebhookController::__invoke" type="service_closure" id=".service_locator.gC5zuQM.App\Controller\StripeWebhookController::__invoke()"/>
@@ -13919,6 +13927,7 @@
         <argument key="App\Controller\EmployeeController:advance" type="service_closure" id=".service_locator.s96J188.App\Controller\EmployeeController::advance()"/>
         <argument key="App\Controller\HealthController:health" type="service_closure" id=".service_locator.sWWUFdD.App\Controller\HealthController::health()"/>
         <argument key="App\Controller\HomeController:inventory" type="service_closure" id=".service_locator.dcfjolD.App\Controller\HomeController::inventory()"/>
+        <argument key="App\Controller\HomeController:create" type="service_closure" id=".service_locator.dcfjolD.App\Controller\HomeController::create()"/>
         <argument key="App\Controller\RegistrationController:register" type="service_closure" id=".service_locator.UeYRGx..App\Controller\RegistrationController::register()"/>
         <argument key="App\Controller\SecurityController:login" type="service_closure" id=".service_locator.0MQaTBY.App\Controller\SecurityController::login()"/>
         <argument key="App\Controller\StripeWebhookController:__invoke" type="service_closure" id=".service_locator.gC5zuQM.App\Controller\StripeWebhookController::__invoke()"/>
@@ -16323,7 +16332,7 @@
     <service id="Psr\Log\LoggerInterface" alias="monolog.logger"/>
     <service id="container.env_var_processors_locator" alias=".service_locator.ryAvHi4" public="true"/>
     <service id="twig.loader.filesystem" alias="twig.loader.native_filesystem"/>
-    <service id="argument_resolver.controller_locator" alias=".service_locator.XYMcZCx"/>
+    <service id="argument_resolver.controller_locator" alias=".service_locator.MMFLeRI"/>
     <service id="doctrine.id_generator_locator" alias=".service_locator.W55Po6X"/>
     <service id="twig.loader" alias="twig.loader.native_filesystem"/>
     <service id=".Psr\Log\LoggerInterface $request" alias="monolog.logger.request"/>
