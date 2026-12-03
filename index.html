@@ -167,6 +167,49 @@
       background: #a85f2b;
     }
 
+    .page-layout {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .page-layout main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .side-banner {
+      position: sticky;
+      top: 20px;
+      left: 0;
+      width: 180px;
+      height: 100vh;
+      padding: 20px 10px;
+      box-sizing: border-box;
+      z-index: 10;
+    }
+
+    .coming-soon-frame {
+      position: relative;
+      height: 100%;
+      box-sizing: border-box;
+      border: 3px dashed #c8763a;
+      border-radius: 14px;
+      padding: 20px 10px 10px;
+    }
+
+    .page-layout .side-banner img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 8px;
+    }
+
+    body {
+      padding-left: 0px;
+    }
+
     @media (min-width: 1400px) {
       .card-grid {
         grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -209,6 +252,10 @@
       .site-footer {
         color: var(--text);
       }
+
+      .side-banner {display: none;}
+      body { padding-left: 0; }
+    }
   </style>
 </head>
 <body>
@@ -236,6 +283,12 @@
 
   <audio id="bg" src="audio/bakery.mp3" loop preload="auto"></audio>
   <button id="mute-btn" type="button" aria-label="Mute music">🔊</button>
+
+  <div class="page-layout">
+    <aside class="side-banner">
+      <span class="coming-soon-label">Coming Soon! Gingerbrutes!</span>
+      <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthatovenfeelin.com%2Fwp-content%2Fuploads%2F2025%2F12%2FGingerbread-Cookies-1.png&f=1&nofb=1&ipt=6842fe3bec8d4e0f3be1898acf1b6ca8b54a43d4dab8363f210099c1ec76c753&ipo=images" alt="HO HO HO!">
+    </aside>
 
   <main>
     <section class="highlights">
@@ -436,9 +489,9 @@
               </table>
               <p class="allergens">Contains: wheat, milk, eggs, soy</p>
             </details>
+            </div>
           </div>
         </div>
-
       </div>
     </section>
   </main>
@@ -471,7 +524,7 @@
           console.warn('Audio could not start yet:', err);
         });
     }
-
+  
     muteBtn.addEventListener('click', (e) => {
       e.stopPropagation(); // don't let this click also trigger start()
       bg.muted = !bg.muted;
