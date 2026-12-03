@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order #{{ order.id }} — Cookie Time Cookie</title>
+
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/checkout.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  {% include '_header.html.twig' with { active: 'cart' } %}
+
+  <div id="modeToggle">
+    <button id="themeToggle">Dark Mode</button>
+  </div>
+
+  {% set pay = order.paymentStatus.value %}
+
+  <main class="checkout-page">
+
+    {# tabindex lets us move keyboard/screen-reader focus here on load #}
+    <section class="order-confirmation" aria-labelledby="confirmation-title">
+
+      {% if pay == 'expired' %}
+        <h1 id="confirmation-title" tabindex="-1">This order wasn't completed</h1>
+        <p class="payment-note">
+          Payment for order #{{ order.id }} didn't go through, and you weren't charged.
+          <a href="{{ path('cart') }}">Go back to your cart</a> to try again.
+        </p>
+      {% else %}
+        <h1 id="confirmation-title" tabindex="-1">Thank you, {{ order.contactName }}!</h1>
+
+        <p>
+          Order <strong>#{{ order.id }}</strong> was placed on
+          {{ order.createdAt|date('F j, Y, g:i A') }}.
+          {% if pay == 'paid' or pay == 'demo' %}
+            Current status: <strong>{{ order.status.label }}</strong>.
+          {% endif %}
+        </p>
+
+        {% if pay == 'paid' %}
+          <p class="payment-note">Payment received. Thank you!</p>
+        {% elseif pay == 'pending' %}
+          <p class="payment-note" role="status">
+            We're still confirming your payment with Stripe. This usually takes a few seconds.
+            <a href="{{ path('order_confirmation', { id: order.id }) }}">Refresh this page</a> to check again.
+          </p>
+        {% else %}
+          <p class="payment-note">Demo only: no payment was taken.</p>
+        {% endif %}
+      {% endif %}
+
+      <table class="confirmation-table">
+        <caption class="visually-hidden">Items in order #{{ order.id }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">Qty</th>
+            <th scope="col">Each</th>
+            <th scope="col">Line total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in order.items %}
+            <tr>
+              <td>
+                {{ item.productName }}
+                {% if item.selectedOptions %}
+                  <small>
+                    {% for option in item.selectedOptions %}{{ option.name }}{% if not loop.last %}, {% endif %}{% endfor %}
+                  </small>
+                {% endif %}
+              </td>
+              <td>{{ item.quantity }}</td>
+              <td>${{ item.unitPrice|number_format(2) }}</td>
+              <td>${{ (item.unitPrice * item.quantity)|number_format(2) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row" colspan="3">Total</th>
+            <td><strong>${{ order.total|number_format(2) }}</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <h2>Shipping to</h2>
+      <address>
+        {{ order.contactName }}<br>
+        {{ order.shipAddress }}<br>
+        {{ order.shipCity }}, {{ order.shipState }} {{ order.shipZip }}
+      </address>
+
+      <p>We'll send updates to {{ order.contactEmail }}.</p>
+      <p><a href="{{ path('inventory') }}">Keep shopping</a></p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Cookie Time Cookie</p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      {% if placed and pay != 'expired' %}
+        // Just finished checkout: empty the cart once, then drop ?placed=1 from
+        // the URL so revisiting this page later never clears a new cart.
+        saveCartItems([]);
+        window.history.replaceState({}, '', window.location.pathname);
+      {% endif %}
+      if (typeof updateCartCountBadge === 'function') updateCartCountBadge();
+
+      // Move focus to the heading so screen readers announce the confirmation.
+      const heading = document.getElementById('confirmation-title');
+      if (heading) heading.focus();
+    });
+  </script>
+</body>
+</html>

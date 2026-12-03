@@ -71,7 +71,7 @@ function initCookieBuilder() {
       document.querySelectorAll('.overlay-layer:not(#layer-frosting)').forEach(t => {
         t.classList.remove('active');
       });
-      
+
       // Show selected topping
       if (e.target.value !== 'none') {
         const selectedTopping = document.getElementById(e.target.value);
@@ -106,8 +106,8 @@ const CATALOG_DATA = [
         { id: "mm", name: "M&Ms", priceAdd: 0.50 },
         { id: "icing", name: "Icing Drizzle", priceAdd: 0.50 }
       ]
-  
-      
+
+
     }
   },
   {
@@ -248,7 +248,7 @@ const CATALOG_DATA = [
 
 
 function getCatalogItems() {
-  return CATALOG_DATA;
+  return window.CATALOG_OVERRIDE || CATALOG_DATA;
 }
 
 
@@ -259,7 +259,7 @@ function formatPrice(amount) {
 
 function updateCartCountBadge() {
   const badge = document.getElementById('cart-count');
-  if (!badge) return; 
+  if (!badge) return;
 
   const items = typeof getCartItems === 'function' ? getCartItems() : [];
   const totalQty = items.reduce((sum, item) => sum + item.qty, 0);
@@ -291,7 +291,7 @@ function initTheme() {
 
     document.documentElement.dataset.theme = newTheme;
 
-    
+
     localStorage.setItem('theme', newTheme);
 
     updateThemeButton(themeToggle);
