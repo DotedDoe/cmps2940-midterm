@@ -216,8 +216,8 @@ class ImportCatalogCommand extends Command
                         ['id' => 'powdered', 'name' => 'Extra Powdered Sugar', 'priceAdd' => 0.50],
         ],
     ],
-]
-        ]
+],
+];       
 
           foreach ($products as $data) {
             $product = $this->entityManager
