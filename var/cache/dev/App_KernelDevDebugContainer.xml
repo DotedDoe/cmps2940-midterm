@@ -224,7 +224,15 @@
     <parameter key="twig.default_path">C:\Users\codyp\OneDrive\Documents\cmps2940-midterm/templates</parameter>
     <parameter key="web_profiler.debug_toolbar.intercept_redirects">false</parameter>
     <parameter key="web_profiler.debug_toolbar.mode">2</parameter>
+<<<<<<< Updated upstream
     <parameter key="security.role_hierarchy.roles" type="collection"/>
+=======
+    <parameter key="security.role_hierarchy.roles" type="collection">
+      <parameter key="ROLE_EMPLOYEE" type="collection">
+        <parameter>ROLE_USER</parameter>
+      </parameter>
+    </parameter>
+>>>>>>> Stashed changes
     <parameter key="security.access.denied_url">null</parameter>
     <parameter key="security.authentication.manager.erase_credentials">true</parameter>
     <parameter key="security.authentication.session_strategy.strategy">migrate</parameter>
@@ -378,6 +386,22 @@
       <tag name="container.excluded" source="because it's a Doctrine entity"/>
       <tag name="container.excluded" source="with #[Doctrine\ORM\Mapping\Entity] attribute"/>
     </service>
+<<<<<<< Updated upstream
+=======
+    <service id="App\Entity\User" class="App\Entity\User" autowire="true" autoconfigure="true">
+      <tag name="container.excluded" source="because it's a Doctrine entity"/>
+      <tag name="container.excluded" source="with #[Doctrine\ORM\Mapping\Entity] attribute"/>
+    </service>
+    <service id="App\EventListener\LoginSuccessListener" class="App\EventListener\LoginSuccessListener" autowire="true" autoconfigure="true">
+      <tag name="kernel.event_listener" event="" method="" priority="0" dispatcher=""/>
+    </service>
+    <service id="App\Form\OrderStatus" class="App\Form\OrderStatus" autowire="true" autoconfigure="true">
+      <tag name="container.error" message="The autoloader expected class &quot;App\Form\OrderStatus&quot; to be defined in file &quot;C:\Users\codyp\OneDrive\Documents\cmps2940-midterm\vendor\composer/../../src\Form\OrderStatus.php&quot;. The file was found but the class was not in it, the class name or namespace probably has a typo."/>
+    </service>
+    <service id="App\Form\RegistrationFormType" class="App\Form\RegistrationFormType" autowire="true" autoconfigure="true">
+      <tag name="form.type" csrf_token_id="%.form.type_extension.csrf.token_id%"/>
+    </service>
+>>>>>>> Stashed changes
     <service id="App\Repository\ProductRepository" class="App\Repository\ProductRepository" autowire="true" autoconfigure="true">
       <tag name="doctrine.repository_service"/>
       <argument type="service" id="doctrine"/>
