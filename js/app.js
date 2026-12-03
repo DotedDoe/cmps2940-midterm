@@ -86,7 +86,7 @@ function initCookieBuilder() {
 
 
 function getCatalogItems() {
-  return CATALOG_DATA;
+  return window.CATALOG_DATA;
 }
 
 
