@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 5c05de,127.0.0.1,GET,http://127.0.0.1:8000/login,1795119185,,200,request
 14f059,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1795119187,60d4ed,404,request
 60d4ed,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1795119187,,404,request
@@ -75,6 +74,7 @@ f1f4c1,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1795449329,,200,request
 5a3a75,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1795449369,,200,request
 6a74b4,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1795449370,64e3e2,404,request
 64e3e2,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1795449370,,404,request
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 50d0af,127.0.0.1,GET,http://127.0.0.1:8000/cart,1795449455,,200,request
@@ -307,3 +307,56 @@ c7423d,127.0.0.1,GET,http://127.0.0.1:8000/login.html,1794946247,9b2a14,404,requ
 >>>>>>> parent of aa372d5d (meow)
 =======
 >>>>>>> parent of aa372d5d (meow)
+=======
+edffe8,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796157239,,200,request
+0f1416,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796157241,,200,request
+ad2e89,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796157241,,200,request
+dfc4c0,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796157241,,200,request
+197468,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796157241,,200,request
+b5dcca,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796157242,,200,request
+6acfc8,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796157242,,200,request
+cbe704,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796157242,,200,request
+c2e7a8,127.0.0.1,GET,http://127.0.0.1:8000/,1796157250,,200,request
+a9546f,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796157251,97f09f,404,request
+97f09f,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796157251,,404,request
+d722d1,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796157253,,200,request
+d95095,127.0.0.1,GET,http://127.0.0.1:8000/create,1796157255,,200,request
+7f3494,127.0.0.1,GET,http://127.0.0.1:8000/about-us,1796157256,,200,request
+67b3a5,127.0.0.1,GET,http://127.0.0.1:8000/employee,1796157258,,200,request
+16df50,127.0.0.1,GET,http://127.0.0.1:8000/cart,1796157260,,200,request
+1ee6a4,127.0.0.1,GET,http://127.0.0.1:8000/login,1796157262,,200,request
+f7d0a1,127.0.0.1,GET,http://127.0.0.1:8000/,1796157264,,200,request
+348e9a,127.0.0.1,GET,http://127.0.0.1:8000/,1796314038,,200,request
+658a01,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796314069,,200,request
+df81c9,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796314092,,200,request
+fe7eee,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796314258,,200,request
+220fdc,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796314260,b59461,404,request
+b59461,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796314260,,404,request
+2c9404,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796314319,,200,request
+2a385c,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796314320,2b92c0,404,request
+2b92c0,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796314320,,404,request
+2ebd56,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796314331,,200,request
+ff0e34,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796314332,283f93,404,request
+283f93,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796314332,,404,request
+344430,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796315211,,200,request
+eea180,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796315213,6abb6a,404,request
+6abb6a,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796315213,,404,request
+5417b7,127.0.0.1,GET,http://127.0.0.1:8000/inventory,1796315286,,200,request
+c5d06d,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796315287,4f7729,404,request
+4f7729,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796315287,,404,request
+acde75,127.0.0.1,GET,http://127.0.0.1:8000/create,1796315308,,200,request
+f33628,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796315309,1cb928,404,request
+1cb928,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796315309,,404,request
+c758d4,127.0.0.1,GET,http://127.0.0.1:8000/about-us,1796315313,,200,request
+abe00f,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796315314,8ebb71,404,request
+8ebb71,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796315314,,404,request
+43d207,127.0.0.1,GET,http://127.0.0.1:8000/employee,1796315315,,200,request
+c6b8a1,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796315316,b13c15,404,request
+b13c15,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796315316,,404,request
+3d2f42,127.0.0.1,GET,http://127.0.0.1:8000/cart,1796315317,,200,request
+46c64c,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796315318,0fd0ad,404,request
+0fd0ad,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796315318,,404,request
+7ad82b,127.0.0.1,GET,http://127.0.0.1:8000/,1796315319,,200,request
+098330,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796315321,b8650e,404,request
+b8650e,127.0.0.1,GET,http://127.0.0.1:8000/favicon.ico,1796315321,,404,request
+>>>>>>> meow
