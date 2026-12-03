@@ -209,77 +209,6 @@
       .site-footer {
         color: var(--text);
       }
-
-      .winter-banner {
-        position: fixed;
-        top: 50%;
-        right: 0;
-        transform: translateY(-50%);
-        z-index: 50;
-        display: flex;
-        align-items: stretch;
-        font-family: 'Inter', sans-serif;
-        transition: transform 0.3s ease;
-      }
-        #winter-banner.collapsed {
-        transform: translateY(-50%) translateX(calc(100% - 40px));
-      }
-
-      #winter-banner .winter-toggle {
-        width: 40px;
-        border: 0;
-        border-radius: 12px 0 0 12px;
-        background: #b3202a;
-        color: #fff;
-        font: 600 13px 'Inter', sans-serif;
-        writing-mode: vertical-r1;
-        cursor: pointer;
-      }
-
-      #winter-banner .winter-body {
-        position: flex;
-        flex-direction: column;
-        gap: 8px;
-        width: 150px;
-        padding: 10px;
-        background: #165b33;
-        color: #fff;
-        text-align: center;
-        box-shadow: -4px 4px 16px rgba(0, 0, 0, 0.3);
-      }
-
-      #winter-banner .winter-body-img {
-        width: 100%;
-        height: 90px;
-        object-fit: cover;
-        border-radius: 8px;
-      }
-
-      .winter-banner h3 {
-        margin: 0;
-        font-family: 'Fraunces', serif;
-        font-size: 0.95rem;
-      }
-
-      #winter-banner .winter-price {
-        margin: 0 0 10px;
-        opacity: 0.9;
-      }
-
-      #winter-banner .winter-add {
-        width: 100%;
-        padding: 8px;
-        border: 0;
-        border-radius: 8px;
-        background: #b3202a;
-        color: #fff;
-        font-weight: 600;
-        cursor: pointer;
-      }
-
-      .xmas-add:hover { background: #8f1a22;}
-    }
-
   </style>
 </head>
 <body>
@@ -519,20 +448,6 @@
     <p>Open Monday-Friday 10-8</p>
     <p>Trust us with your sugary needs!</p>
   </footer>
-
-  <aside id="winter-banner" class="winter-product" ari-label="Christmas item">
-    <button type="button" class="winter-toggle" aria-label="Retract Banner">
-
-      <div class="winter-body">
-        <span class="winter-tag">Limited Time!</span>
-        <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.loveandlemons.com%2Fwp-content%2Fuploads%2F2022%2F12%2Fgingerbread-cookie-recipe.jpg&f=1&nofb=1&ipt=f19a6a8b182f8260f79ed7cc4914cf10127144dca72e2b3b8fbbc3cbe44d24ab&ipo=images" alt="HO HO HO!"
-        <h3>Gingerbrutes</h3>
-        <p class="$5">
-        <button type="button" class="winter-add" id="winter-add">Add to Cart</button>
-        </p>
-      </div>
-    </button>
-  </aside>
 
   <script src="js/app.js"></script>
   <script src="js/cart.js"></script>
